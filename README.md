@@ -77,7 +77,7 @@ This runs the Vite development server and FastAPI together, with reloads on both
 - `--backend` set FastAPI port (forwarded as `--listen`)
 - `--help` see help; any other arguments are passed directly to your CLI
 
-JavaScript tooling is used only from the source tree, by the devserver and build commands. An available runtime is selected automatically; set `JS_RUNTIME` to `node`, `deno`, `bun`, or an executable path to choose one explicitly.
+JavaScript tooling is used only from the source tree, by the devserver and build commands. An available runtime is selected automatically; set `JS_RUNTIME` to `node`, `deno`, `bun`, `fnm`, or an executable path to choose one explicitly. If no suitable runtime is found, `fnm` is used to install Node.js LTS when available; `JS_RUNTIME=fnm` selects this behavior directly. The installation is enabled only for the command that needs it, without changing your shell configuration.
 
 ### Production
 

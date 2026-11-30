@@ -87,7 +87,8 @@ HELP_EPILOG = """
   Other options are forwarded to PROJECT_CLI [args]
 
   JS_RUNTIME environment variable can be used to select the JS runtime:
-  npm, deno, bun, or full path to the runtime executable (node maps to npm).
+  npm, deno, bun, fnm, or full path to the runtime executable (node maps to npm).
+  fnm installs Node.js LTS if no suitable runtime is available.
 """
 
 

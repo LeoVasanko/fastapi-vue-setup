@@ -72,6 +72,31 @@ def _validate_npm_runtime(tool: str) -> bool:
     return True
 
 
+def _find_fnm_runtime(fnm: str = "fnm") -> tuple[str, str]:
+    """Install Node.js LTS with fnm and return its npm executable."""
+    try:
+        subprocess.run([fnm, "install", "--lts"], check=True)  # noqa: S603
+        result = subprocess.run(  # noqa: S603
+            [fnm, "exec", "--using=lts-latest", "--", "node", "-p", "process.execPath"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        msg = "fnm could not install Node.js LTS"
+        raise RuntimeError(msg) from e
+
+    node_path = result.stdout.strip()
+    node_dir = Path(node_path).parent
+    npm = shutil.which("npm", path=str(node_dir))
+    if not node_path or npm is None:
+        msg = "fnm installed Node.js, but npm was not found"
+        raise RuntimeError(msg)
+    _check_node_version(node_path)
+    os.environ["PATH"] = f"{node_dir}{os.pathsep}{os.environ.get('PATH', '')}"
+    return npm, "npm"
+
+
 def _find_runtime_from_env(options: list[str]) -> tuple[str, str] | None:
     """Find runtime specified by JS_RUNTIME environment variable."""
     js_runtime_env = os.environ.get("JS_RUNTIME")
@@ -86,6 +111,13 @@ def _find_runtime_from_env(options: list[str]) -> tuple[str, str] | None:
     if runtime_name == "node":
         runtime_name = "npm"
         js_runtime = str(js_path.parent / "npm") if js_path.parent.name else "npm"
+
+    if runtime_name == "fnm":
+        tool = shutil.which(js_runtime)
+        if tool is None:
+            msg = f"JS_RUNTIME={js_runtime_env}: fnm not found"
+            raise RuntimeError(msg)
+        return _find_fnm_runtime(tool)
 
     for option in options:
         if option != runtime_name and not runtime_name.startswith(option):
@@ -128,6 +160,9 @@ def _auto_detect_runtime(options: list[str]) -> tuple[str, str]:
             continue
 
         return tool, option
+
+    if fnm := shutil.which("fnm"):
+        return _find_fnm_runtime(fnm)
 
     if node_version_error:
         raise node_version_error
