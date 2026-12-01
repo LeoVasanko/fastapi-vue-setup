@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 from textwrap import indent
 from typing import Literal
@@ -704,8 +705,88 @@ def needs_app_migration(project_dir: Path) -> bool:
     return False
 
 
+def _resolve_frontend_module(source: Path, specifier: str) -> Path | None:
+    base = source.parent / specifier
+    suffixes = (".ts", ".js", ".tsx", ".jsx", ".mts", ".mjs")
+    candidates = [base] if base.suffix else [base.with_suffix(suffix) for suffix in suffixes]
+    candidates.extend(base / f"index{suffix}" for suffix in suffixes)
+    return next((candidate for candidate in candidates if candidate.is_file()), None)
+
+
+def _history_uses_html5(content: str) -> bool | None:
+    modes = {
+        True: re.search(r"\bcreateWebHistory\s*\(", content) is not None,
+        False: re.search(r"\bcreate(?:WebHash|Memory)History\s*\(", content) is not None,
+    }
+    detected = [mode for mode, found in modes.items() if found]
+    return detected[0] if len(detected) == 1 else None
+
+
+def detect_spa_routing(frontend_dir: Path) -> bool | None:
+    """Return whether the frontend needs SPA fallback, or None if undetermined."""
+    index = frontend_dir / "index.html"
+    if not index.is_file():
+        return None
+    content = index.read_text("UTF-8")
+    entrypoint = None
+    for script in re.findall(r"<script\b[^>]*>", content, re.IGNORECASE):
+        if not re.search(r"\btype\s*=\s*['\"]module['\"]", script, re.IGNORECASE):
+            continue
+        src = re.search(r"\bsrc\s*=\s*['\"]([^'\"]+)['\"]", script, re.IGNORECASE)
+        if src and not urllib.parse.urlsplit(src[1]).scheme:
+            entrypoint = frontend_dir / src[1].lstrip("/")
+            break
+    if entrypoint is None or not entrypoint.is_file():
+        return None
+
+    content = entrypoint.read_text("UTF-8")
+    if "createRouter" in content and "vue-router" in content:
+        return _history_uses_html5(content)
+
+    registered = set(re.findall(r"\.use\(\s*(\w+)\s*\)", content))
+    imports = re.finditer(
+        r"import\s+(\w+)(?:\s*,[^;]*?)?\s+from\s+['\"](\.[^'\"]+)['\"]",
+        content,
+        re.DOTALL,
+    )
+    found_router = False
+    for match in imports:
+        binding, specifier = match.groups()
+        if binding not in registered:
+            continue
+        module = _resolve_frontend_module(entrypoint, specifier)
+        if module is None:
+            return None
+        router_content = module.read_text("UTF-8")
+        if "createRouter" not in router_content or "vue-router" not in router_content:
+            continue
+        found_router = True
+        return _history_uses_html5(router_content)
+    return None if found_router else False
+
+
+GENERATED_FRONTEND_CONSTRUCTOR = re.compile(
+    r"(?m)^(\s*\w+\s*=\s*)Frontend\(\s*Path\(__file__\)"
+    r'\.with_name\((["\'])frontend-build\2\)\s*\)'
+)
+
+
+def _can_patch_spa(app_info: tuple[Path, str] | None) -> bool:
+    if app_info is None:
+        return True
+    app_file, _ = app_info
+    content = app_file.read_text("UTF-8")
+    return "Frontend(" not in content or GENERATED_FRONTEND_CONSTRUCTOR.search(content) is not None
+
+
 def patch_app_file(
-    path: Path, main_module_path: str, app_var: str, *, migrate: bool = False, dry: bool = False
+    path: Path,
+    main_module_path: str,
+    app_var: str,
+    *,
+    migrate: bool = False,
+    spa: bool | None = None,
+    dry: bool = False,
 ) -> bool:
     """Patch an existing app.py with frontend integration.
 
@@ -722,6 +803,13 @@ def patch_app_file(
 
     original_content = path.read_text("UTF-8")
     content = original_content
+
+    if spa is True:
+        content = GENERATED_FRONTEND_CONSTRUCTOR.sub(
+            r'\1Frontend(Path(__file__).with_name("frontend-build"), spa=True)',
+            content,
+            count=1,
+        )
 
     # Migrate pre-1.6 patching to the current format: DEVMODE via
     # fastapi_vue.env (the Frontend import stays as-is)
@@ -781,7 +869,12 @@ def patch_app_file(
                 last_import_idx = i
             elif stripped and not stripped.startswith("#") and last_import_idx > 0:
                 break
-        lines.insert(last_import_idx + 1, FRONTEND_BLOCK)
+        frontend_block = FRONTEND_BLOCK
+        if spa is True:
+            frontend_block = frontend_block.replace(
+                'frontend-build"))', 'frontend-build"), spa=True)'
+            )
+        lines.insert(last_import_idx + 1, frontend_block)
         content = "\n".join(lines)
 
     # Append route at end (only if not already present)
@@ -1546,9 +1639,7 @@ def ensure_frontend(
     if result is None or result.returncode != 0 or not package_json.exists():
         reason = "interrupted" if result is None else "failed or was cancelled"
         print(f"❌ create-vue {reason}")
-        leftovers = (
-            set(frontend_dir.iterdir()) - pre_existing if frontend_dir.exists() else set()
-        )
+        leftovers = set(frontend_dir.iterdir()) - pre_existing if frontend_dir.exists() else set()
         if leftovers:
             if pre_existing:
                 for path in leftovers:
@@ -1711,6 +1802,13 @@ def cmd_setup(args: argparse.Namespace) -> int:
         tpl_vars["APP_VAR"] = app_var
         tpl_vars["APP_MODULE"] = f"{module_name}.app"
 
+    spa = detect_spa_routing(project_dir / "frontend")
+    if _can_patch_spa(app_info):
+        if spa is True:
+            print("🔀 Single-Page App: SPA routing enabled")
+        elif spa is False:
+            print("🔀 Single-Page App: SPA routing disabled")
+
     # Create directories
     if not dry:
         if not module_dir.exists():
@@ -1781,7 +1879,12 @@ def cmd_setup(args: argparse.Namespace) -> int:
     if app_file:
         # Existing app: patch with import, route, and try to patch lifespan
         patch_app_file(
-            app_file, main_module_path, app_var, migrate=needs_app_migration(project_dir), dry=dry
+            app_file,
+            main_module_path,
+            app_var,
+            migrate=needs_app_migration(project_dir),
+            spa=spa,
+            dry=dry,
         )
     else:
         # No app: create full app.py
@@ -1799,6 +1902,8 @@ def cmd_setup(args: argparse.Namespace) -> int:
         app_file_path = module_dir / "app.py"
         template = load_template("backend/app.py")
         content = render_template(template, **tpl_vars)
+        if spa is True:
+            content = content.replace('frontend-build"))', 'frontend-build"), spa=True)')
         write_file(app_file_path, content, overwrite=False, dry=dry)
 
     # === Handle __main__.py ===
