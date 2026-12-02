@@ -24,7 +24,7 @@ app = FastAPI(title="PROJECT_TITLE", debug=env.dev, lifespan=lifespan)
 # Add API routes here...
 
 
-# Health check endpoint for the Vue demo app to verify the backend is running
+# Health endpoint to check if the backend is running
 @app.get("/api/health")
 async def health_check() -> dict:
     """Return backend status for health monitoring."""
