@@ -132,7 +132,7 @@ def uv_add_packages(packages: list[str], *, cwd: Path, group: str | None = None)
 DEFAULT_PORTS = (3100, 3100, 3200)
 
 # Default health check path for devserver backend readiness check
-DEFAULT_HEALTH = "/api/health?from=devserver.py"
+DEFAULT_HEALTH = "/api/health?source=devserver.py"
 
 # Marker comment indicating file can be auto-upgraded
 # Users should remove this line to prevent automatic updates
@@ -189,7 +189,7 @@ const backendStatus = ref<'checking' | 'connected' | 'error'>('checking')
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/health?from=frontend')
+    const res = await fetch('/api/health?source=frontend')
     backendStatus.value = res.ok ? 'connected' : 'error'
   } catch {
     backendStatus.value = 'error'
@@ -205,7 +205,7 @@ const backendStatus = ref('checking')
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/health?from=frontend')
+    const res = await fetch('/api/health?source=frontend')
     backendStatus.value = res.ok ? 'connected' : 'error'
   } catch {
     backendStatus.value = 'error'
