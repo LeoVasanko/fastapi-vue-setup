@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="239" viewBox="0 0 732 239">
+<defs><marker id="arrow" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 6 L0 12 Z" fill="#547898"/></marker></defs>
+<rect x="1" y="1" width="354" height="237" rx="0" fill="none" stroke="#9db0c1" stroke-width="1.6"/>
+<text x="178" y="32" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f3448">Browser A</text>
+<rect x="18" y="49" width="146" height="48" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="91.0" y="79.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Poll form</text>
+<rect x="192" y="49" width="146" height="48" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="265.0" y="79.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Results</text>
+<rect x="61" y="161" width="234" height="62" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="178.0" y="189.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Pinia store</text>
+<text x="178.0" y="209.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#51667a">Library: 1 vote</text>
+<path d="M91 97 L91 125 L127 125 L127 161" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M265 97 L265 125 L229 125 L229 161" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="377" y="1" width="354" height="237" rx="0" fill="none" stroke="#9db0c1" stroke-width="1.6"/>
+<text x="554" y="32" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f3448">Browser B</text>
+<rect x="394" y="49" width="146" height="48" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="467.0" y="79.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Poll form</text>
+<rect x="568" y="49" width="146" height="48" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="641.0" y="79.65" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Results</text>
+<rect x="437" y="161" width="234" height="62" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="554.0" y="189.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Pinia store</text>
+<text x="554.0" y="209.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#51667a">Library: 0 votes</text>
+<path d="M467 97 L467 125 L503 125 L503 161" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M641 97 L641 125 L605 125 L605 161" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

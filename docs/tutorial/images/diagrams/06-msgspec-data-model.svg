@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="387" viewBox="0 0 714 387">
+<defs><marker id="arrow" markerWidth="11" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 6 L0 12 Z" fill="#547898"/></marker></defs>
+<rect x="1" y="1" width="712" height="385" rx="0" fill="none" stroke="#9db0c1" stroke-width="1.6"/>
+<rect x="236" y="10" width="242" height="58" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="357.0" y="36.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Master</text>
+<text x="357.0" y="56.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#51667a">Root object</text>
+<path d="M357 68 L357 89 L172 89 L172 132" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M357 89 L542 89 L542 132" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="81.16" y="94" width="181.68" height="22" rx="5" fill="#e8eff6" stroke="#9db0c1" stroke-width="1.6"/>
+<text x="172" y="109.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#1f3448">polls: dict[str, Poll]</text>
+<rect x="432.56" y="94" width="218.88" height="22" rx="5" fill="#e8eff6" stroke="#9db0c1" stroke-width="1.6"/>
+<text x="542" y="109.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#1f3448">voted: dict[str, list[str]]</text>
+<rect x="12" y="132" width="328" height="115" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="28" y="160" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Poll</text>
+<text x="28" y="184" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">id: str</text>
+<text x="28" y="203" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">question: str</text>
+<text x="28" y="222" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">options: list[str]</text>
+<text x="28" y="241" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">votes: dict[str, int]</text>
+<rect x="374" y="132" width="328" height="115" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="390" y="160" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Voting history</text>
+<text x="390" y="184" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">Browser ID → poll IDs</text>
+<text x="390" y="203" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">&quot;browser-…&quot;: [&quot;demo&quot;]</text>
+<rect x="12" y="287" width="328" height="88" rx="10" fill="#f8fbfd" stroke="#547898" stroke-width="1.6"/>
+<text x="28" y="315" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f3448">Vote record</text>
+<text x="28" y="338" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">IP address → option index</text>
+<text x="28" y="357" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="400" fill="#51667a">&quot;192.0.2.1&quot;: 0</text>
+<path d="M172 247 L172 287" fill="none" stroke="#547898" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

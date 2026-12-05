@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="752.00000" height="342.00000" viewBox="0 0 752.00000 342.00000">
+  <rect x="0" y="0" width="752" height="342" fill="none"/>
+  <rect x="10" y="10" width="732" height="322" rx="0" fill="none" stroke="#d6e2ed" stroke-width="2"/>
+  <rect x="16" y="16" width="356" height="32" rx="10" fill="#e8eff6" stroke="#9db0c1" stroke-width="1.2"/>
+  <rect x="392" y="16" width="164" height="32" rx="10" fill="#e8eff6" stroke="#9db0c1" stroke-width="1.2"/>
+  <rect x="564" y="16" width="164" height="32" rx="10" fill="#e8eff6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="194" y="38" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">State location</text>
+  <text x="474" y="38" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Page reload</text>
+  <text x="646" y="38" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Server restart</text>
+  <rect x="16" y="56" width="356" height="44" rx="12" fill="#eef4f9" stroke="#9db0c1" stroke-width="1.4"/>
+  <text x="32" y="74" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#1f3448">Pinia</text>
+  <text x="32" y="90" font-size="11" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#51667a">Unfinished forms and selections</text>
+  <rect x="384" y="56" width="160" height="44" rx="12" fill="#f1f4f7" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="464" y="84" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#708293">Lost</text>
+  <rect x="556" y="56" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="636" y="84" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+  <rect x="16" y="112" width="356" height="44" rx="12" fill="#eef4f9" stroke="#9db0c1" stroke-width="1.4"/>
+  <text x="32" y="130" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#1f3448">WebSocket handler</text>
+  <text x="32" y="146" font-size="11" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#51667a">Connection-local voted flag</text>
+  <rect x="384" y="112" width="160" height="44" rx="12" fill="#f1f4f7" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="464" y="140" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#708293">Lost</text>
+  <rect x="556" y="112" width="160" height="44" rx="12" fill="#f1f4f7" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="636" y="140" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#708293">Lost</text>
+  <rect x="16" y="168" width="356" height="44" rx="12" fill="#eef4f9" stroke="#9db0c1" stroke-width="1.4"/>
+  <text x="32" y="186" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#1f3448">FastAPI process</text>
+  <text x="32" y="202" font-size="11" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#51667a">Shared in-memory poll</text>
+  <rect x="384" y="168" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="464" y="196" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+  <rect x="556" y="168" width="160" height="44" rx="12" fill="#f1f4f7" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="636" y="196" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#708293">Lost</text>
+  <rect x="16" y="224" width="356" height="44" rx="12" fill="#eef4f9" stroke="#9db0c1" stroke-width="1.4"/>
+  <text x="32" y="242" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#1f3448">Browser local storage</text>
+  <text x="32" y="258" font-size="11" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#51667a">Anonymous browser ID</text>
+  <rect x="384" y="224" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="464" y="252" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+  <rect x="556" y="224" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="636" y="252" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+  <rect x="16" y="280" width="356" height="44" rx="12" fill="#eef4f9" stroke="#9db0c1" stroke-width="1.4"/>
+  <text x="32" y="298" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#1f3448">Kanta file</text>
+  <text x="32" y="314" font-size="11" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="start" fill="#51667a">Polls and voting history</text>
+  <rect x="384" y="280" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="464" y="308" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+  <rect x="556" y="280" width="160" height="44" rx="12" fill="#e4edf6" stroke="#9db0c1" stroke-width="1.2"/>
+  <text x="636" y="308" font-size="15" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#1f3448">Survives</text>
+</svg>

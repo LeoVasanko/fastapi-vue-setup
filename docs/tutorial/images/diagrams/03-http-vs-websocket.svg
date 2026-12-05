@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
+  <title id="title">HTTP versus WebSocket</title>
+  <desc id="desc">Time flows downward in each panel. HTTP has one request and response per exchange; after a WebSocket opens, either side can send messages at any time.</desc>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="264" y="12" width="472" height="42" rx="12" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <text x="500" y="41" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">HTTP: request and response</text>
+
+    <rect x="28" y="60" width="224" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(44 69)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="34" height="28" rx="5"/>
+      <path d="M1 11h34M7 7h.1m5 0h.1m5 0h.1M8 18h20M8 24h13"/>
+    </g>
+    <text x="90" y="94" font-size="26" font-weight="700" fill="#f8fbfd">Browser</text>
+
+    <rect x="748" y="60" width="224" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(764 69)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="32" height="12" rx="3"/>
+      <rect x="2" y="19" width="32" height="12" rx="3"/>
+      <path d="M8 9h1m5 0h1m-7 16h1m5 0h1m8-16h5m-5 16h5"/>
+    </g>
+    <text x="810" y="94" font-size="26" font-weight="700" fill="#f8fbfd">Server</text>
+
+    <path d="M140 112V249" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M860 112V249" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+
+    <polygon points="140,135 838,135 838,128 860,153 838,178 838,171 140,171" fill="#547898"/>
+    <text x="489" y="159" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">HTTP request</text>
+
+    <polygon points="860,192 162,192 162,185 140,210 162,235 162,228 860,228" fill="#456682"/>
+    <text x="511" y="216" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">HTTP response</text>
+
+    <rect x="264" y="286" width="472" height="42" rx="12" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <text x="500" y="315" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">WebSocket: persistent connection</text>
+
+    <rect x="28" y="334" width="224" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(44 343)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="34" height="28" rx="5"/>
+      <path d="M1 11h34M7 7h.1m5 0h.1m5 0h.1M8 18h20M8 24h13"/>
+    </g>
+    <text x="90" y="368" font-size="26" font-weight="700" fill="#f8fbfd">Browser</text>
+
+    <rect x="748" y="334" width="224" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(764 343)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="32" height="12" rx="3"/>
+      <rect x="2" y="19" width="32" height="12" rx="3"/>
+      <path d="M8 9h1m5 0h1m-7 16h1m5 0h1m8-16h5m-5 16h5"/>
+    </g>
+    <text x="810" y="368" font-size="26" font-weight="700" fill="#f8fbfd">Server</text>
+
+    <path d="M140 386V617" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M860 386V617" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+
+    <polygon points="140,404 838,404 838,397 860,422 838,447 838,440 140,440" fill="#547898"/>
+    <text x="489" y="428" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">Open WebSocket</text>
+
+    <polygon points="860,457 162,457 162,450 140,475 162,500 162,493 860,493" fill="#456682"/>
+    <text x="511" y="481" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">Connection accepted</text>
+
+    <line x1="120" y1="525" x2="880" y2="525" stroke="#9db3c5" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <text x="500" y="519" font-size="15" font-weight="600" fill="#51667a" text-anchor="middle">connection stays open</text>
+
+    <polygon points="162,545 838,545 838,538 860,563 838,588 838,581 162,581 162,588 140,563 162,538" fill="#547898"/>
+    <text x="500" y="569" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">Either side can send messages at any time</text>
+  </g>
+</svg>

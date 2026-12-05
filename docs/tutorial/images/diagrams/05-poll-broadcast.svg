@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="title desc">
+  <title id="title">Broadcasting shared application state</title>
+  <desc id="desc">Browser A posts a poll. The server stores it, broadcasts the complete poll collection to both connected browsers, then returns the HTTP response to A.</desc>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="8" y="8" width="245" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(24 17)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="3" width="34" height="28" rx="5"/><path d="M1 11h34M7 7h.1m5 0h.1m5 0h.1M8 18h20M8 24h13"/>
+    </g>
+    <text x="70" y="42" font-size="26" font-weight="700" fill="#f8fbfd" text-anchor="start">Browser A</text>
+    <rect x="370" y="8" width="260" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(386 17)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3" width="32" height="12" rx="3"/><rect x="2" y="19" width="32" height="12" rx="3"/><path d="M8 9h1m5 0h1m-7 16h1m5 0h1m8-16h5m-5 16h5"/>
+    </g>
+    <text x="432" y="42" font-size="26" font-weight="700" fill="#f8fbfd" text-anchor="start">Server</text>
+    <rect x="747" y="8" width="245" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(763 17)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="3" width="34" height="28" rx="5"/><path d="M1 11h34M7 7h.1m5 0h.1m5 0h.1M8 18h20M8 24h13"/>
+    </g>
+    <text x="809" y="42" font-size="26" font-weight="700" fill="#f8fbfd" text-anchor="start">Browser B</text>
+    <path d="M130 60V478" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M500 60V478" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M870 60V478" stroke="#6b89a6" stroke-width="3" stroke-dasharray="6 6"/>
+    <polygon points="130,86.0 478,86.0 478,79.0 500,104 478,129.0 478,122.0 130,122.0" fill="#547898"/>
+    <text x="304.0" y="110" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">POST /api/polls/{id}</text>
+    <rect x="370" y="148" width="260" height="96" rx="16" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <g transform="translate(385 156)" fill="none" stroke="#547898" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="5" width="24" height="24" rx="4"/><rect x="12" y="11" width="12" height="12" rx="2"/><path d="M12 1v4m12-4v4M12 29v4m12-4v4M2 11h4m-4 12h4m24-12h4m-4 12h4"/>
+    </g>
+    <text x="516.0" y="184" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">polls</text>
+    <text x="500.0" y="212" font-size="17" font-weight="400" fill="#51667a" text-anchor="middle">Store new poll</text>
+    <polygon points="500,261.0 152,261.0 152,254.0 130,286 152,318.0 152,311.0 500,311.0" fill="#547898"/>
+    <text x="326.0" y="283" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">WebSocket</text>
+    <text x="326.0" y="303" font-size="15" font-weight="400" fill="#f8fbfd" text-anchor="middle">All polls</text>
+    <polygon points="500,327.0 848,327.0 848,320.0 870,352 848,384.0 848,377.0 500,377.0" fill="#547898"/>
+    <text x="674.0" y="349" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">WebSocket</text>
+    <text x="674.0" y="369" font-size="15" font-weight="400" fill="#f8fbfd" text-anchor="middle">All polls</text>
+    <polygon points="500,403.0 152,403.0 152,396.0 130,428 152,460.0 152,453.0 500,453.0" fill="#456682"/>
+    <text x="326.0" y="425" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">201 Created</text>
+    <text x="326.0" y="445" font-size="15" font-weight="400" fill="#f8fbfd" text-anchor="middle">HTTP response</text>
+    <rect x="18" y="486" width="224" height="36" rx="9" fill="#e8f0f6" stroke="#6b89a6" stroke-width="2"/>
+    <text x="130.0" y="510" font-size="17" font-weight="700" fill="#1f3448" text-anchor="middle">Receives all polls</text>
+    <rect x="758" y="486" width="224" height="36" rx="9" fill="#e8f0f6" stroke="#6b89a6" stroke-width="2"/>
+    <text x="870.0" y="510" font-size="17" font-weight="700" fill="#1f3448" text-anchor="middle">Receives all polls</text>
+  </g>
+</svg>

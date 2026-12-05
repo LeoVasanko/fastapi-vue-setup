@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="202" viewBox="0 0 1000 202" role="img" aria-labelledby="title desc">
+  <title id="title">Connecting Vue to live data</title>
+  <desc id="desc">FastAPI sends the full poll collection over WebSocket. Pinia replaces its polls and Vue reactively updates the components.</desc>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="8" y="8" width="252" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(24 17)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3" width="32" height="12" rx="3"/><rect x="2" y="19" width="32" height="12" rx="3"/><path d="M8 9h1m5 0h1m-7 16h1m5 0h1m8-16h5m-5 16h5"/>
+    </g>
+    <text x="70" y="42" font-size="26" font-weight="700" fill="#f8fbfd" text-anchor="start">Server</text>
+    <rect x="448" y="8" width="544" height="52" rx="12" fill="#547898" stroke="#547898" stroke-width="2"/>
+    <g transform="translate(464 17)" fill="none" stroke="#f8fbfd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="3" width="34" height="28" rx="5"/><path d="M1 11h34M7 7h.1m5 0h.1m5 0h.1M8 18h20M8 24h13"/>
+    </g>
+    <text x="510" y="42" font-size="26" font-weight="700" fill="#f8fbfd" text-anchor="start">Browser</text>
+    <rect x="8" y="88" width="252" height="106" rx="16" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <g transform="translate(23 96)" fill="none" stroke="#547898" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="17" r="17" fill="#009688" stroke="none"/><path d="M16 6h12L17 15h8L8 29z" fill="#f8fbfd" stroke="none"/>
+    </g>
+    <text x="150.0" y="124" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">FastAPI</text>
+    <text x="134.0" y="152" font-size="17" font-weight="400" fill="#51667a" text-anchor="middle">/api/ws</text>
+    <rect x="448" y="88" width="238" height="106" rx="16" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <g transform="translate(463 96)" fill="none" stroke="#547898" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3" width="26" height="28" rx="4"/><path d="M12 10h12m-12 7h12m-12 7h12"/>
+    </g>
+    <text x="583.0" y="124" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">Pinia</text>
+    <text x="567.0" y="152" font-size="17" font-weight="400" fill="#51667a" text-anchor="middle">Replace polls</text>
+    <rect x="828" y="88" width="164" height="106" rx="16" fill="#f8fbfd" stroke="#6b89a6" stroke-width="2"/>
+    <g transform="translate(843 96)" fill="none" stroke="#547898" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#42b883" stroke="none" d="M0 3h9l9 15L27 3h9L18 34z"/><path fill="#35495e" stroke="none" d="M9 3h5l4 7 4-7h5l-9 15z"/>
+    </g>
+    <text x="926.0" y="124" font-size="23" font-weight="700" fill="#1f3448" text-anchor="middle">Vue</text>
+    <text x="910.0" y="152" font-size="17" font-weight="400" fill="#51667a" text-anchor="middle">Render polls</text>
+    <polygon points="260,116.0 426,116.0 426,109.0 448,141 426,173.0 426,166.0 260,166.0" fill="#547898"/>
+    <text x="343.0" y="138" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">WebSocket</text>
+    <text x="343.0" y="158" font-size="15" font-weight="400" fill="#f8fbfd" text-anchor="middle">JSON polls</text>
+    <polygon points="686,116.0 806,116.0 806,109.0 828,141 806,173.0 806,166.0 686,166.0" fill="#547898"/>
+    <text x="746.0" y="138" font-size="17" font-weight="700" fill="#f8fbfd" text-anchor="middle">Reactive</text>
+    <text x="746.0" y="158" font-size="15" font-weight="400" fill="#f8fbfd" text-anchor="middle">update</text>
+  </g>
+</svg>

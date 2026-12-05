@@ -8,6 +8,8 @@ Unlike a template repository or a tutorial, the setup adapts to the application 
 
 Start a new project with your preferred setup, integrate an existing FastAPI or Vue codebase, or upgrade an already integrated project to the latest simply by running the script.
 
+> For a guided introduction, follow the [FastAPI + Vue + Kanta full-stack tutorial](https://vasanko.com/coders/fullstack).
+
 ## Quick start
 
 Install [UV](https://docs.astral.sh/uv/getting-started/installation/) and Node ([nvm](https://github.com/nvm-sh/nvm#installing-and-updating)), and create your project:

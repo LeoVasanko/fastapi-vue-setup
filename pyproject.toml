@@ -24,6 +24,9 @@ fastapi-vue-setup = "fastapi_vue_setup:main"
 [tool.hatch.version]
 source = "vcs"
 
+[tool.hatch.build.targets.sdist]
+only-include = ["fastapi_vue_setup.py", "template", "README.md", "pyproject.toml"]
+
 [tool.hatch.build.targets.wheel]
 include = ["fastapi_vue_setup.py", "template/**/*", "_version.py"]
 
@@ -37,6 +40,7 @@ fastapi-vue = { path = "fastapi-vue", editable = true }
 members = [
     "f",
 ]
+exclude = ["docs/tutorial/poll-box"]
 
 [tool.ruff]
 line-length = 100

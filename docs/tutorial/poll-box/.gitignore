@@ -1,0 +1,5 @@
+/backend/poll_box/frontend-build
+/master.kantadb
+.*
+!.gitignore
+*.lock
