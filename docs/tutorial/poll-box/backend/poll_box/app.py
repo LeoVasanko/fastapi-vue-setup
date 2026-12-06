@@ -12,11 +12,15 @@ from fastapi_vue import Frontend, env
 from . import cmd, db
 
 frontend = Frontend(Path(__file__).with_name("frontend-build"), spa=True)
+
+# FastAPI §4: connected WebSocket clients.
 clients: set[WebSocket] = set()
 
 
+# FastAPI §4; Kanta §2: encode once for all recipients.
 async def broadcast(msg) -> None:
     text = msgspec.json.encode(msg).decode()
+    # Iterate over a snapshot so failed clients can be discarded safely.
     for ws in list(clients):
         try:
             await ws.send_text(text)
@@ -24,6 +28,7 @@ async def broadcast(msg) -> None:
             clients.discard(ws)
 
 
+# Kanta §3: open the database for the application lifetime.
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncGenerator:
     """Manage app startup and shutdown resources."""
@@ -41,6 +46,7 @@ async def health_check() -> dict:
     return {"status": "ok"}
 
 
+# FastAPI §2; Kanta §§2, 4 and 10: validate, persist and broadcast new polls.
 @app.post("/api/polls/{poll_id}", status_code=201)
 async def create_poll(poll_id: UUID, poll: dict, request: Request) -> dict[str, str]:
     new_poll = msgspec.convert(poll, type=db.Poll)
@@ -54,6 +60,7 @@ async def create_poll(poll_id: UUID, poll: dict, request: Request) -> dict[str, 
     return {"id": str(poll_id)}
 
 
+# FastAPI §4; Kanta §§2 and 6: synchronize state and apply tagged commands.
 @app.websocket("/api/ws")
 async def poll_updates(ws: WebSocket) -> None:
     await ws.accept()

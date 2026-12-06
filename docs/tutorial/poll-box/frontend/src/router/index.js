@@ -1,3 +1,4 @@
+// Vue §§1 and 9.
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 

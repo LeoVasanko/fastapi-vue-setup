@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Vue §8.
 import PollCard from '../components/PollCard.vue'
 import { useMasterStore } from '../stores/master'
 

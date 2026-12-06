@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TUTORIAL = ROOT / "docs/tutorial"
 PROJECT = TUTORIAL / "poll-box"
 
-VUE_STORE = """import { defineStore } from 'pinia'
+VUE_STORE = """// Vue §§2–8.
+import { defineStore } from 'pinia'
 
 export const useMasterStore = defineStore('master', {
   state: () => ({
@@ -56,6 +57,7 @@ export const useMasterStore = defineStore('master', {
 """
 
 VUE_APP = """<script setup lang="ts">
+// Vue §1.
 import { RouterLink, RouterView } from 'vue-router'
 </script>
 """

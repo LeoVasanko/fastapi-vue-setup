@@ -94,7 +94,7 @@ test('voter records produce proportional result bars', async ({ browser, page },
       await expect(card.locator('.bar').nth(2)).toHaveAttribute('style', /width: 66\.6667/)
       await expect(card.locator('.bar').nth(1)).toHaveClass('bar winner')
       await expect(card.locator('.bar').nth(1)).toHaveCSS('border-radius', '6px')
-      await capture(voterPage, testInfo, '04-01-vote')
+      await capture(voterPage, testInfo, '04-vote')
     }
     await context.close()
   }

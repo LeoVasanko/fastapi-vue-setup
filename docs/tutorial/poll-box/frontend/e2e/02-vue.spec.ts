@@ -35,7 +35,7 @@ test('a poll can be created, opened by route and voted on once', async ({ page }
 
   await question.fill('Where should we meet?')
   await expect(heading).toHaveText('Where should we meet?')
-  await capture(page, testInfo, '02-01-question')
+  await capture(page, testInfo, '02-question')
 
   await question.clear()
   await expect(heading).toHaveText('Create a poll')
@@ -46,7 +46,7 @@ test('a poll can be created, opened by route and voted on once', async ({ page }
   await page.getByLabel('Option 3', { exact: true }).fill('Makerspace')
   await expect(page.getByLabel('Option 4', { exact: true })).toHaveValue('')
   await expect(createButton).toBeEnabled()
-  await capture(page, testInfo, '02-02-options')
+  await capture(page, testInfo, '02-options')
 
   await page.getByLabel('Option 3', { exact: true }).clear()
   await expect(page.getByLabel('Option 3', { exact: true })).toHaveValue('')
@@ -79,7 +79,7 @@ test('a poll can be created, opened by route and voted on once', async ({ page }
   await page.getByLabel('Option 2', { exact: true }).fill('Plane')
   await page.getByRole('button', { name: 'Create poll' }).click()
   await page.getByRole('link', { name: 'Home', exact: true }).click()
-  await capture(page, testInfo, '02-03-created')
+  await capture(page, testInfo, '02-created')
 
   const secondCard = page.locator('main article').filter({ hasText: 'Where should we travel?' })
   await secondCard.getByRole('link', { name: 'Where should we travel?' }).click()
@@ -89,7 +89,7 @@ test('a poll can be created, opened by route and voted on once', async ({ page }
   await page.getByRole('button', { name: 'Plane', exact: true }).click()
   await expect(page.locator('main article .result').nth(0)).toHaveText('Train · 0')
   await expect(page.locator('main article .result').nth(1)).toHaveText('Plane · 1')
-  await capture(page, testInfo, '02-04-vote')
+  await capture(page, testInfo, '02-vote')
 
   await page.getByRole('link', { name: 'Home', exact: true }).click()
   await expect(card.locator('.result').nth(1)).toHaveText('Community hall · 1')

@@ -10,8 +10,9 @@ We will now move shared data to the server and explore:
 
 - [HTTP endpoints and request parameters](#1-http-endpoints)
 - [Exchanging JSON through a server-side API](#2-sharing-data-between-users)
-- [Persistent WebSocket connections and broadcasting](#3-websocket-connections)
-- [Synchronizing frontend state with live server data](#4-connecting-vue-to-live-data)
+- [Persistent WebSocket connections](#3-websocket-connections)
+- [Connecting clients and broadcasting changes](#4-connecting-to-the-server)
+- [Synchronizing frontend state with live server data](#5-connecting-vue-to-live-data)
 
 ## 1. HTTP endpoints
 
@@ -19,7 +20,7 @@ Open `backend/poll_box/app.py`. This is where our FastAPI application and its HT
 
 The generated application already contains a health check endpoint. The `@app.get` decorator associates a URL path with a function that handles HTTP GET requests.
 
-Let's modify the function to accept a query parameter and do something with its value:
+#### Modify `health_check` in `backend/poll_box/app.py`
 
 ```python
 @app.get("/api/health")
@@ -30,7 +31,7 @@ async def health_check(source: str = "unknown"):
 
 FastAPI automatically passes the query parameter `source` to our function and converts the returned dictionary into a JSON response.
 
-Visit [http://localhost:3200/api/health?source=Hello](http://localhost:3200/api/health?source=Hello) in your browser. You should see:
+#### Visit [http://localhost:3200/api/health?source=Hello](http://localhost:3200/api/health?source=Hello) in your browser:
 
 ```json
 {"status":"ok","reversed":"olleH"}
@@ -52,7 +53,7 @@ In Part 2, we used Pinia to share data between Vue components. However, each bro
 
 Unlike our frontend, FastAPI runs in a shared process that serves requests from all browsers. A module-level variable in Python is therefore a convenient place to keep shared application data.
 
-Add an initially empty collection in `app.py`, below the application definition:
+#### Add an initially empty collection in `app.py`, below the application definition
 
 ```python
 polls = {}
@@ -64,7 +65,9 @@ Every request handler in our server process can access and modify this same dict
 
 Our Vue application already knows how to construct a poll and generate its UUID. We just need a way to send it to the server.
 
-While GET requests retrieve data, we can use POST requests to submit data. Import `UUID` from `uuid` and `HTTPException` from `fastapi`, then add an endpoint before the final `frontend.route()` call:
+While GET requests retrieve data, we can use POST requests to submit data.
+
+#### Import `UUID` and `HTTPException`, then add the poll endpoint before `frontend.route()` in `app.py`
 
 ```python
 @app.post("/api/polls/{poll_id}", status_code=201)
@@ -86,13 +89,13 @@ For now, we store the received poll as it is. We will introduce more thorough da
 
 Our `createPoll` action in `master.ts` currently places each new poll directly into the Pinia store. Instead, we want to send it to our new endpoint and let the server store it.
 
-Change the action declaration to:
+#### Make `createPoll` asynchronous in `master.ts`
 
 ```ts
     async createPoll() {
 ```
 
-Instead of assigning the poll directly to `this.polls`, create two local variables:
+#### In `master.ts`, create local UUID and poll variables instead of assigning directly to `this.polls`
 
 ```ts
       const id = crypto.randomUUID()
@@ -101,7 +104,7 @@ Instead of assigning the poll directly to `this.polls`, create two local variabl
 
 Keep the contents of the poll object unchanged.
 
-After constructing the poll, but before clearing the editor, add:
+#### In `master.ts`, send the poll after constructing it and before clearing the editor
 
 ```ts
       const response = await fetch(`/api/polls/${id}`, {
@@ -115,7 +118,7 @@ After constructing the poll, but before clearing the editor, add:
 
 The browser's `fetch` function sends our poll as JSON to FastAPI. Using `async` and `await` allows us to wait for the request to succeed before clearing the editor.
 
-Similarly, in `PollForm.vue`, we need to wait for the action to complete before navigating back to the home page:
+#### In `NewPollView.vue`, wait for the action to complete before navigating back to the home page
 
 ```ts
 async function submit() {
@@ -137,19 +140,19 @@ Our polls now live on the server, but the browsers still know nothing about them
 
 A *WebSocket* allows us to establish a connection that stays open, over which both sides can send messages whenever they need to. And that still runs conveniently over HTTP on the same server.
 
-![HTTP and WebSocket communication](images/diagrams/03-http-vs-websocket.svg)
+![HTTP and WebSocket communication](images/diagrams/03-http-vs-websocket.svg){width=600}
 
-### Connecting to the server
+## 4. Connecting to the server
 
 We want each browser to receive the current collection of polls as soon as it connects. We also need to keep track of these connections so we can send further updates.
 
-Import `WebSocket` and `WebSocketDisconnect` from `fastapi`. Alongside our `polls` dictionary, define a set of connected clients:
+#### Import `WebSocket` and `WebSocketDisconnect`, then define connected clients alongside `polls` in `app.py`
 
 ```python
 clients: set[WebSocket] = set()
 ```
 
-Add a WebSocket endpoint:
+#### Add a WebSocket endpoint
 
 ```python
 @app.websocket("/api/ws")
@@ -177,7 +180,7 @@ For now, we send the collection of polls and simply print any messages we receiv
 
 Whenever someone creates a poll, we want to send the updated collection to everyone currently connected. Sending a message to multiple clients is called *broadcasting*.
 
-Since we already keep track of our connections, we can write a reusable function for this purpose:
+#### Add a reusable `broadcast` function in `app.py`
 
 ```python
 async def broadcast(msg):
@@ -188,7 +191,7 @@ async def broadcast(msg):
             clients.discard(ws)
 ```
 
-All that remains is to trigger a broadcast whenever our collection changes. In `create_poll`, after storing the new poll and before returning the HTTP response, add:
+#### In `create_poll`, broadcast after storing the new poll and before returning the HTTP response
 
 ```python
     await broadcast(polls)
@@ -198,11 +201,11 @@ All that remains is to trigger a broadcast whenever our collection changes. In `
 
 Whether a browser has just connected or someone has created a new poll, it receives the entire collection in exactly the same format. This makes keeping our Pinia store up to date particularly simple.
 
-## 4. Connecting Vue to live data
+## 5. Connecting Vue to live data
 
 Our existing Vue components already know how to display polls from Pinia. We only need to connect the store to our WebSocket.
 
-In `master.ts`, declare a variable above the store definition:
+#### In `master.ts`, declare a variable above the store definition
 
 ```ts
 let socket: WebSocket | undefined
@@ -210,7 +213,7 @@ let socket: WebSocket | undefined
 
 The connection itself is a browser resource rather than application data, so we keep it outside the reactive state.
 
-Add two actions to the store:
+#### Add two actions to the store
 
 ```ts
     connect() {
@@ -233,7 +236,7 @@ Whenever a message arrives, we decode its JSON and replace the collection in our
 
 We want the connection to remain open while navigating between pages, so we establish it in our root component, `App.vue`.
 
-Add the following to its script section:
+#### Connect the store in `App.vue`
 
 ```ts
 import { onMounted, onUnmounted } from 'vue'
@@ -255,7 +258,7 @@ Open two browser windows side by side and create a poll in one of them. The new 
 
 Try creating polls in either window, navigating to individual polls and opening their URLs in another browser.
 
-![Server log showing two WebSocket clients and a poll broadcast](images/03-01-server-log.webp)
+![Server log showing two WebSocket clients and a poll broadcast](images/03-server-log.webp){width=600}
 
 Unlike our browser-only application, reloading the page no longer loses the polls. Restart the devserver, however, and they disappear: our Python dictionary only exists in memory.
 

@@ -1,10 +1,12 @@
 <script setup lang="ts">
+// Vue §1 heavily modified App.vue template
 import { onMounted, onUnmounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { useMasterStore } from './stores/master'
 
 const master = useMasterStore()
 
+// FastAPI §5: tie the connection lifetime to the application.
 onMounted(() => master.connect())
 onUnmounted(() => master.disconnect())
 </script>

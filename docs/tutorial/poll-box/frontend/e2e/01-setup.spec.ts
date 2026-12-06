@@ -17,7 +17,7 @@ test('the example page connects to FastAPI', async ({ page }, testInfo) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme })
     await page.screenshot({
-      path: path.join(screenshotDir, `01-setup-home.${colorScheme}.png`),
+      path: path.join(screenshotDir, `01-home.${colorScheme}.png`),
       animations: 'disabled',
       fullPage: true,
     })

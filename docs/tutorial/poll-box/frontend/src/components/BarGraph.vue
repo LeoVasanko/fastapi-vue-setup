@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Created in Vue §8.
 import { computed } from 'vue'
 import type { Poll } from '../stores/master'
 
@@ -10,6 +11,7 @@ const counts = computed(() => {
   return counts
 })
 
+// Scale bars relative to the leader; one avoids division by zero.
 const max = computed(() => Math.max(1, ...counts.value))
 </script>
 

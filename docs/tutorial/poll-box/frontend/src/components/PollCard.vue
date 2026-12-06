@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Created in Vue §7.
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useMasterStore } from '../stores/master'

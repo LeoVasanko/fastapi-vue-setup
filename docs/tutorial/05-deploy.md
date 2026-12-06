@@ -8,7 +8,7 @@ We will build the frontend into a Python wheel, verify that it runs outside the 
 
 ## Production build
 
-Stop the development server with `Ctrl+C`. From `poll-box/`, run:
+#### Stop the development server with `Ctrl+C`. From `poll-box/`, run
 
 ```sh
 uv build
@@ -28,7 +28,7 @@ Navigate to <http://localhost:3100/new> to make sure the SPA is also working cor
 
 ### Installing the application
 
-To run the application independently of the repository, install the wheel as a uv tool:
+#### To run the application independently of the repository, install the wheel as a uv tool
 
 ```sh
 uv tool install dist/poll_box-0.1.0-py3-none-any.whl
@@ -45,13 +45,13 @@ Any serious full stack application needs to run on some dedicated server or VPS,
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on the server like you did on the local machine, as your ordinary user, or from package manager if your distro has it.
 
-Create a user-writable and world-readable directory for app installs:
+#### Create a user-writable and world-readable directory for app installs
 
 ```sh
 sudo install -d -m 0755 -o "$USER" /opt/uv
 ```
 
-Install the wheel file as a standalone tool:
+#### Install the wheel file as a standalone tool
 
 ```sh
 UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/opt/uv/bin UV_PYTHON_INSTALL_DIR=/opt/uv/python \
@@ -64,13 +64,13 @@ This does not depend on your system Python and doesn't require uv to run, but ev
 
 ### Setup a systemd service
 
-Create a new systemd unit, this will open your configured $EDITOR:
+#### Create a new systemd unit, opening your configured `$EDITOR`
 
 ```sh
 sudo systemctl edit --full --force poll-box.service
 ```
 
-Paste the following and save:
+#### Paste the following and save
 
 ```ini
 [Unit]
@@ -88,7 +88,7 @@ WantedBy=multi-user.target
 
 The service runs our installed app in a dynamic user sandbox. Kanta writes `master.kantadb` in the systemd created persistent state directory `/var/lib/poll-box`, from where the app runs.
 
-Start the service, enable it at boot and inspect its logs (Ctrl-C to quit viewing log):
+#### Start the service, enable it at boot and inspect its logs (Ctrl-C to quit viewing log)
 
 ```sh
 sudo systemctl enable --now poll-box
@@ -103,7 +103,9 @@ To upgrade, build and transfer a new wheel, install it with the same uv environm
 
 ### Running on Internet
 
-With **Caddy** installed from the distribution, add a site to `/etc/caddy/Caddyfile`, replacing the example domain with one whose DNS points to the server:
+Install **Caddy** from the distribution.
+
+#### Add the site to `/etc/caddy/Caddyfile`, replacing the example domain with one whose DNS points to the server
 
 ```caddyfile
 vote.example.com {
@@ -131,7 +133,9 @@ uv build
 uv publish
 ```
 
-See the [uv publishing guide](https://docs.astral.sh/uv/guides/publish/) for more details. Once published, the application can be run anywhere directly from package repository:
+See the [uv publishing guide](https://docs.astral.sh/uv/guides/publish/) for more details.
+
+#### Run the application from the package repository
 
 ```sh
 uvx poll-box --help

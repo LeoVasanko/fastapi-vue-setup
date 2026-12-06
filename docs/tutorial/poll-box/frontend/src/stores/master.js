@@ -1,5 +1,7 @@
+// Vue §§2–8 unless noted otherwise.
 import { defineStore } from 'pinia'
 
+// FastAPI §5: all store instances share this connection.
 let socket
 
 export const useMasterStore = defineStore('master', {
@@ -17,6 +19,7 @@ export const useMasterStore = defineStore('master', {
       ),
   },
   actions: {
+    // FastAPI §5: replace local state whenever the server broadcasts.
     connect() {
       socket = new WebSocket('/api/ws')
 
@@ -35,6 +38,7 @@ export const useMasterStore = defineStore('master', {
         this.options.pop()
       }
     },
+    // FastAPI §2: the server owns new polls instead of the local store.
     async createPoll() {
       if (!this.canCreate) return
 
@@ -56,17 +60,18 @@ export const useMasterStore = defineStore('master', {
       this.question = ''
       this.options = []
     },
+    // Kanta §6: send an atomic command while retaining immediate local feedback.
     submitVote(id, index) {
       if (this.votedPollIds.includes(id)) return
       if (socket?.readyState !== WebSocket.OPEN) return
-
+      // The next server broadcast replaces this optimistic local vote.
+      this.polls[id].votes.local = index
+      this.votedPollIds.push(id)
       socket.send(JSON.stringify({
         type: 'vote',
         poll_id: id,
         option: index,
       }))
-
-      this.votedPollIds.push(id)
     },
   },
 })

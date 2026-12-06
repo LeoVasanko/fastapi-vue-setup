@@ -13,7 +13,7 @@ We will use [Visual Studio Code](https://code.visualstudio.com/) as our editor, 
 </div>
 
 ::: setup-windows
-Open Terminal from Start Menu and install the tools using the following command:
+#### Open Terminal from Start Menu and install the tools using the following command
 
 ```sh
 winget install --scope user --exact astral-sh.uv Schniz.fnm Microsoft.VisualStudioCode
@@ -21,7 +21,9 @@ winget install --scope user --exact astral-sh.uv Schniz.fnm Microsoft.VisualStud
 :::
 
 ::: setup-mac
-Install [Homebrew](https://brew.sh/) if you don't already have it, following the instructions on its website. Then run:
+Install [Homebrew](https://brew.sh/) if you don't already have it, following the instructions on its website.
+
+#### Install the macOS tools
 
 ```sh
 brew install uv fnm visual-studio-code
@@ -120,7 +122,7 @@ We could set up each independently, but we would then need to configure how the 
 
 [fastapi-vue-setup](https://pypi.org/project/fastapi-vue-setup/) takes care of this dance. It generates a Python project with a FastAPI application, uses Vue's own `create-vue` tool to generate the frontend, and configures the connection between the two. It also provides a development server script and integrates the frontend build into the Python packaging process.
 
-Run the following command in our terminal:
+#### Create the project with fastapi-vue-setup
 
 ```sh
 uvx fastapi-vue-setup .
@@ -166,7 +168,7 @@ Open `backend/poll_box/app.py` and `frontend/src/App.vue` in the editor. If VS C
 
 The generated project includes the fastapi-vue development server, which runs both the frontend and backend and automatically reloads them whenever we modify our code files. There is no need to manually restart or rebuild the application.
 
-Start the server in the terminal:
+#### Start the server in the terminal
 
 ```sh
 uv run scripts/devserver.py
@@ -188,7 +190,9 @@ If you are using an external browser, arrange your editor and browser windows si
 
 We can already see the frontend running, but how do we know it is actually communicating with FastAPI?
 
-Open `http://localhost:3200/api/health` in another browser tab. During development, the backend runs on a separate port (3200) and returns a small JSON object:
+During development, the backend runs on a separate port (3200) and returns a small JSON object.
+
+#### Open `http://localhost:3200/api/health` in another browser tab
 
 ```json
 {"status":"ok"}
@@ -208,7 +212,9 @@ For those who would like to verify their progress automatically, we provide a se
 
 If you would like to use them, [download the tutorial test files](https://git.zi.fi/LeoVasanko/fastapi-vue-setup/raw/branch/main/docs/tutorial/poll-box-tests.zip) and extract the archive into the `poll-box/` directory. It adds `playwright.config.ts` and the milestone specifications under `frontend/e2e/`.
 
-Stop the development server to free its ports. The tests start their own server with a fresh temporary database and remove it afterwards. Install the testing suite:
+Stop the development server to free its ports. The tests start their own server with a fresh temporary database and remove it afterwards.
+
+#### Install the testing suite
 
 ```sh
 cd frontend
@@ -216,7 +222,7 @@ npm install -D @playwright/test
 npx playwright install chromium
 ```
 
-Run the complete suite from `frontend/`:
+#### Run the complete suite from `frontend/`
 
 ```sh
 npx playwright test
