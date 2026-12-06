@@ -6,6 +6,7 @@
 
 We will use [Visual Studio Code](https://code.visualstudio.com/) as our editor, [uv](https://docs.astral.sh/uv/) for Python and [fnm](https://github.com/Schniz/fnm) for Node.js. If you already have a preferred editor or a recent Node installation, feel free to adapt the instructions to your setup.
 
+<div class="setup-platform">
 <div class="setup-platform-tabs" role="group" aria-label="Operating system">
   <label><input type="radio" name="setup-platform" id="setup-windows"> Windows</label>
   <label><input type="radio" name="setup-platform" id="setup-mac"> Mac</label>
@@ -39,8 +40,13 @@ Install the following tools according to the instructions for your operating sys
 
 On a Chromebook, [enable the Linux development environment](https://support.google.com/chromebook/answer/9145439) and install the Linux versions of these tools. See also the [VS Code guide for Chromebooks](https://code.visualstudio.com/blogs/2020/12/03/chromebook-get-started).
 :::
+</div>
 
 <style>
+.setup-platform {
+  break-inside: avoid;
+}
+
 .setup-platform-tabs {
   display: flex;
   gap: 0.25em;
