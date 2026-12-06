@@ -128,7 +128,9 @@ We could set up each independently, but we would then need to configure how the 
 
 [fastapi-vue-setup](https://pypi.org/project/fastapi-vue-setup/) takes care of this dance. It generates a Python project with a FastAPI application, uses Vue's own `create-vue` tool to generate the frontend, and configures the connection between the two. It also provides a development server script and integrates the frontend build into the Python packaging process.
 
-#### Create the project with fastapi-vue-setup
+![fastapi-vue-setup creating the project](images/01-fastapi-vue-setup.webp){.left}
+
+#### Setup the project in current folder
 
 ```sh
 uvx fastapi-vue-setup .
@@ -138,33 +140,24 @@ uvx fastapi-vue-setup .
 
 Python and Node.js are installed automatically using uv and fnm as needed.
 
-The setup tool launches Vue's interactive project generator. Enable **Vue Router** for navigation and **Pinia** for state management, and otherwise accept the defaults. For this tutorial we will use TypeScript and the Vue example code (do not skip to a blank Vue project). You may customize the choices if you know you want something else.
+The setup tool launches Vue's interactive project generator. Enable **Vue Router** for navigation and **Pinia** for state management. For this tutorial we will use TypeScript and the Vue example code (do not skip to a blank Vue project). You may customize the choices if you know you want something else.
 
 The example gives us components, assets, a layout and a stylesheet to start with. In the next part, we will turn this interface into our own application.
 
-> This is not a one-time generator. If you ever need to upgrade or change fastapi-vue settings such as default port numbers, just run `uvx fastapi-vue-setup .` again. It can also integrate existing Vue and FastAPI projects that follow the directory structure shown below.
+> This is not a one-time generator. If you ever need to upgrade or change fastapi-vue settings such as default port numbers, just run `uvx fastapi-vue-setup .` again. It can also integrate existing Vue and FastAPI projects that follow the directory structure shown below. Vue configuration will however run only when there is no existing frontend in the folder.
 
 ### Exploring the project
 
 Once the setup finishes, the generated files appear in the 📄 Explorer on the left side of VS Code. These are the files and directories we will work with most often:
 
-```text
-poll-box/
-├── backend/poll_box/
-│   ├── app.py             # FastAPI application
-│   └── __main__.py        # The poll-box command
-├── frontend/
-│   ├── src/
-│   │   ├── main.ts        # Vue, Vue Router and Pinia initialization
-│   │   ├── App.vue        # Root Vue component
-│   │   ├── components/    # Other Vue components
-│   │   ├── router/        # URL routes and navigation
-│   │   └── stores/        # Pinia stores
-│   ├── vite.config.ts     # Frontend development and build settings
-│   └── package.json       # Frontend dependencies and commands
-├── scripts/devserver.py   # Starts both development servers
-└── pyproject.toml         # Python project configuration
-```
+| Path | Purpose |
+| --- | --- |
+| `backend/poll_box/` | Backend application (FastAPI) |
+| `frontend/src/` | Frontend application (Vue) |
+| `frontend/vite.config.ts` | Frontend server/build config |
+| `frontend/package.json` | Frontend Node.js project config |
+| `scripts/devserver.py` | Run development server |
+| `pyproject.toml` | Main Python project config |
 
 The frontend and backend have their own source files and dependency configurations, but they belong to the same application. Both are ordinary Vue and FastAPI projects, and we will be working with their usual components, stores and endpoints.
 
