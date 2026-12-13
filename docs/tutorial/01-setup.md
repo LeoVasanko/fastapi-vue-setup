@@ -4,7 +4,7 @@
 
 ## Install tooling
 
-We will use [Visual Studio Code](https://code.visualstudio.com/) as our editor, [uv](https://docs.astral.sh/uv/) for Python and [fnm](https://github.com/Schniz/fnm) for Node.js. If you already have a preferred editor or a recent Node installation, feel free to adapt the instructions to your setup.
+We will use [Visual Studio Code](https://code.visualstudio.com/) as our editor, [uv](https://docs.astral.sh/uv/) for Python, and [fnm](https://github.com/Schniz/fnm) for Node.js. If you already have a preferred editor or a recent Node installation, feel free to adapt the instructions to your setup.
 
 <div class="setup-platform">
 <div class="setup-platform-tabs" role="group" aria-label="Operating system">
@@ -114,11 +114,11 @@ On a Chromebook, [enable the Linux development environment](https://support.goog
 
 Once the tools are installed, close your system terminal and launch Visual Studio Code from the start menu (Continue without Signing In). If you already had VS Code running, you may need to restart it to pick up the newly installed tools.
 
-Select **Open Folder**, and create and open a new folder named `poll-box` in a location where you would like to keep your projects (e.g. Documents or Dev). After opening poll-box, choose to **Trust this folder**.
+Select **Open Folder** and create and open a new folder named `poll-box` in a location where you would like to keep your projects (e.g. Documents or Dev). After opening poll-box, choose to **Trust this folder**.
 
 Select **Terminal → New Terminal** from the menu bar (click three dots if the menu isn't visible). This opens a terminal within the editor, already positioned in our project folder.
 
-> If you are low on screen space, close ✕ the Chat panel on the right, and the 📄 Explorer panel on the left. You may also scale the interface by Ctrl+Plus/Minus as needed. Make sure the Terminal can fit about 20 lines at least.
+> If you are low on screen space, close ✕ the Chat panel on the right, and the 📄 Explorer panel on the left. You may also scale the interface by Ctrl+Plus/Minus as needed. Make sure the Terminal can fit at least 20 lines.
 
 ### Bringing Vue and FastAPI together
 
@@ -130,7 +130,7 @@ We could set up each independently, but we would then need to configure how the 
 
 ![fastapi-vue-setup creating the project](images/01-fastapi-vue-setup.webp){.left}
 
-#### Setup the project in current folder
+#### Set up the project in the current folder
 
 ```sh
 uvx fastapi-vue-setup .
@@ -140,11 +140,11 @@ uvx fastapi-vue-setup .
 
 Python and Node.js are installed automatically using uv and fnm as needed.
 
-The setup tool launches Vue's interactive project generator. Enable **Vue Router** for navigation and **Pinia** for state management. For this tutorial we will use TypeScript and the Vue example code (do not skip to a blank Vue project). You may customize the choices if you know you want something else.
+The setup tool launches Vue's interactive project generator. Enable **Vue Router** for navigation and **Pinia** for state management. For this tutorial, we will use TypeScript and the Vue example code (do not skip to a blank Vue project). You may customise the choices if you know you want something else.
 
-The example gives us components, assets, a layout and a stylesheet to start with. In the next part, we will turn this interface into our own application.
+The example gives us components, assets, a layout, and a stylesheet to start with. In the next part, we will turn this interface into our own application.
 
-> This is not a one-time generator. If you ever need to upgrade or change fastapi-vue settings such as default port numbers, just run `uvx fastapi-vue-setup .` again. It can also integrate existing Vue and FastAPI projects that follow the directory structure shown below. Vue configuration will however run only when there is no existing frontend in the folder.
+> This is not a one-time generator. If you ever need to upgrade or change fastapi-vue settings such as default port numbers, just run `uvx fastapi-vue-setup .` again. It can also integrate existing Vue and FastAPI projects that follow the directory structure shown below. Vue configuration will, however, only run when there is no existing frontend in the folder.
 
 ### Exploring the project
 
@@ -159,9 +159,9 @@ Once the setup finishes, the generated files appear in the 📄 Explorer on the 
 | `scripts/devserver.py` | Run development server |
 | `pyproject.toml` | Main Python project config |
 
-The frontend and backend have their own source files and dependency configurations, but they belong to the same application. Both are ordinary Vue and FastAPI projects, and we will be working with their usual components, stores and endpoints.
+The frontend and backend have their own source files and dependency configurations, but they belong to the same application. Both are ordinary Vue and FastAPI projects, and we will be working with their usual components, stores, and endpoints.
 
-Open `backend/poll_box/app.py` and `frontend/src/App.vue` in the editor. If VS Code suggests installing extensions for Python or Vue, accept these to enable language-specific features such as code completion and error highlighting. TypeScript support is already built into VS Code. Close the extension pages it opened, as we don't need them, but make sure you have those two files open.
+Open `app.py` from the backend and `App.vue` from the frontend. If VS Code suggests installing extensions for Python or Vue, accept these to enable language-specific features such as code completion and error highlighting. TypeScript support is already built into VS Code. Close the extension pages it opened, as we don't need them. You may need to double-click the files in Explorer to keep them open while you explore other files.
 
 ## Running the application during development
 
@@ -179,7 +179,7 @@ You should see the generated Vue welcome page, with the heading **You did it!**,
 
 Drag the browser tab to the right edge of the editor area so that we can see our source code and the running application side by side. Keep the terminal visible below them to see messages from the development server.
 
-![Our development environment with Vue source code, integrated browser and running development server](images/01-setup-vscode.webp)
+![Our development environment with Vue source code, integrated browser, and running development server](images/01-setup-vscode.webp)
 
 If you are using an external browser, arrange your editor and browser windows side by side instead. This lets us see the effects of our changes without switching between windows. Play around with the app. You can modify `App.vue` or `components/HelloWorld.app` and see how the page changes whenever you save the file.
 
