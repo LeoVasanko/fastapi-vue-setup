@@ -189,7 +189,7 @@ const backendStatus = ref<'checking' | 'connected' | 'error'>('checking')
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/health?source=frontend')
+    const res = await fetch(`${import.meta.env.BASE_URL}api/health?source=frontend`)
     backendStatus.value = res.ok ? 'connected' : 'error'
   } catch {
     backendStatus.value = 'error'
@@ -205,7 +205,7 @@ const backendStatus = ref('checking')
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/health?source=frontend')
+    const res = await fetch(`${import.meta.env.BASE_URL}api/health?source=frontend`)
     backendStatus.value = res.ok ? 'connected' : 'error'
   } catch {
     backendStatus.value = 'error'

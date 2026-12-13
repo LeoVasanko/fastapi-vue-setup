@@ -102,6 +102,7 @@ env.prefix       # application prefix
 env.dev          # development mode (bool)
 env.vite_url     # frontend URL (dev)
 env.backend_url  # backend URL (dev)
+env.public_url   # public deployment URL or path (default "/")
 ```
 
 The three prefixed variables are set by devserver script and can be read anywhere in your application. Unset values return `None`.

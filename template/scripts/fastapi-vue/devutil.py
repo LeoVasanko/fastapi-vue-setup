@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 from asyncio.subprocess import Process
 from contextlib import suppress
@@ -13,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from buildutil import find_dev_tool, find_install_tool, logger
+from fastapi_vue.environ import public_url_path
 from fastapi_vue.hostutil import parse_endpoint
 
 if TYPE_CHECKING:
@@ -165,7 +167,11 @@ def setup_vite(
         dev_cmd.append("--host" if len(endpoints) > 1 else f"--host={host}")
     dev_cmd.append(f"--port={port}")
 
-    return f"http://{host}:{port}", install_cmd, dev_cmd
+    url = f"http://{host}:{port}"
+    public_path = public_url_path(os.getenv("ENVPREFIX_PUBLIC_URL"))
+    if public_path != "/":
+        url += public_path
+    return url, install_cmd, dev_cmd
 
 
 def setup_fastapi(

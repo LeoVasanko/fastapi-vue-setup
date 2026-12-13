@@ -8,6 +8,7 @@ import socket
 from contextlib import suppress
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import tracerite
 import uvicorn
@@ -15,7 +16,7 @@ from uvicorn import Config, Server
 from uvicorn.main import STARTUP_FAILURE
 from uvicorn.supervisors import ChangeReload, Multiprocess
 
-from .environ import env, teleport
+from .environ import env, public_url_path, teleport
 from .hostutil import parse_endpoints
 from .logging import (
     install_access_log,
@@ -45,16 +46,20 @@ def _bind_hosts(host: str) -> list[str]:
 
 
 def _connect_url(endpoints: list[dict]) -> str:
-    """Return a URL the user can connect to for the first TCP endpoint.
+    """Return the preferred connection URL.
 
-    When running under the devserver (<PREFIX>_VITE_URL is set), the vite
-    devserver URL is shown instead, as that is where the page is served.
-    Wildcard binds (0.0.0.0, ::) are shown as localhost, as that is the
-    address a user can actually open. Unix-socket-only setups show plain
-    http://localhost (the typical reverse-proxy target).
+    - Vite devserver URL.
+    - Absolute PUBLIC_URL.
+    - Backend URL with PUBLIC_URL's path.
+
+    Wildcard hosts and Unix sockets are shown as localhost.
     """
     if vite_url := env.vite_url:
         return vite_url
+    public_url = env.public_url
+    path = public_url_path(public_url) if public_url != "/" else ""
+    if urlsplit(public_url).scheme:
+        return public_url.rstrip("/") + "/"
     for endpoint in endpoints:
         host = endpoint.get("host")
         if host is None:
@@ -63,8 +68,8 @@ def _connect_url(endpoints: list[dict]) -> str:
             host = "localhost"
         elif ":" in host:  # IPv6 literal
             host = f"[{host}]"
-        return f"http://{host}:{endpoint['port']}"
-    return "http://localhost"
+        return f"http://{host}:{endpoint['port']}{path}"
+    return f"http://localhost{path}"
 
 
 def _listen_addresses(endpoints: list[dict]) -> str:
@@ -91,7 +96,8 @@ def print_startup_box(template: str, app: str, endpoints: list[dict]) -> None:
     (also capitalized), ``{version}`` (from installed package metadata,
     "dev" when not installed), ``{listen}`` (space-separated listen
     addresses as bound, localhost expanded to both loopbacks) and ``{url}``
-    (vite devserver URL when set, else the first connectable backend URL).
+    (vite devserver URL when set, else PUBLIC_URL or the first connectable
+    backend URL with the public path appended).
     """
     module = app.split(":", 1)[0].split(".", 1)[0]
     name = module.replace("_", " ")
@@ -166,6 +172,7 @@ def run(  # noqa: PLR0913
     uvicorn_config["log_config"] = patch_log_config(log_config, access_log=access_log)
 
     conf: dict[str, object] = {"app": app, "reload": bool(reload), "workers": workers}
+    conf["root_path"] = public_url_path(env.public_url).rstrip("/")
     proxy = os.getenv("FORWARDED_ALLOW_IPS", "127.0.0.1,::1")
     if proxy:
         conf["proxy_headers"] = True

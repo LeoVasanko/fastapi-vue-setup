@@ -17,11 +17,12 @@ import json
 import os
 import re
 from typing import Any, TypeVar
+from urllib.parse import urlsplit
 
 PREFIX_VARIABLE = "FASTAPI_VUE"
 
 # Names already used by fastapi-vue itself; bindings may not take them
-RESERVED_NAMES = frozenset({"DEV", "VITE_URL", "BACKEND_URL"})
+RESERVED_NAMES = frozenset({"DEV", "VITE_URL", "BACKEND_URL", "PUBLIC_URL"})
 
 T = TypeVar("T")
 
@@ -45,6 +46,23 @@ def _decode(raw: str, type_: type[T]) -> T:
 
         return msgspec.json.decode(raw, type=type_)
     return type_(**json.loads(raw))
+
+
+def public_url_path(value: str | None) -> str:
+    """Return a public URL's path with exactly one trailing slash."""
+    value = value or "/"
+    parsed = urlsplit(value)
+    if parsed.query or parsed.fragment:
+        msg = "PUBLIC_URL must not contain a query string or fragment"
+        raise ValueError(msg)
+    if parsed.scheme:
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            msg = "PUBLIC_URL must be an HTTP(S) URL or an absolute path"
+            raise ValueError(msg)
+    elif parsed.netloc or not parsed.path.startswith("/"):
+        msg = "PUBLIC_URL must be an HTTP(S) URL or an absolute path"
+        raise ValueError(msg)
+    return (parsed.path or "/").rstrip("/") + "/"
 
 
 class _Env:
@@ -108,6 +126,11 @@ class _Env:
     def backend_url(self) -> str | None:
         """Return the backend URL (<PREFIX>_BACKEND_URL), if set."""
         return self._get("BACKEND_URL")
+
+    @property
+    def public_url(self) -> str:
+        """Return the public deployment URL or path (<PREFIX>_PUBLIC_URL)."""
+        return self._get("PUBLIC_URL") or "/"
 
 
 env = _Env()

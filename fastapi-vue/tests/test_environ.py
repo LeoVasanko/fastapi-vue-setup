@@ -8,7 +8,7 @@ from collections.abc import Iterator
 import msgspec
 import pytest
 from fastapi_vue import env, teleport
-from fastapi_vue.environ import PREFIX_VARIABLE, _Env
+from fastapi_vue.environ import PREFIX_VARIABLE, _Env, public_url_path
 
 
 @pytest.fixture(autouse=True)
@@ -124,3 +124,44 @@ def test_teleport_without_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_teleport_noop_without_bindings() -> None:
     """No bindings: teleport() needs no prefix and does nothing."""
     teleport()
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (None, "/"),
+        ("", "/"),
+        ("/", "/"),
+        ("/mount", "/mount/"),
+        ("/mount/", "/mount/"),
+        ("https://example.com", "/"),
+        ("https://example.com/mount", "/mount/"),
+        ("https://example.com/mount/", "/mount/"),
+    ],
+)
+def test_public_url_path(value: str | None, expected: str) -> None:
+    """Paths and full URLs normalize to a trailing-slash path."""
+    assert public_url_path(value) == expected
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "mount/",
+        "//example.com/mount/",
+        "ftp://example.com/mount/",
+        "/mount/?query=1",
+        "/mount/#fragment",
+    ],
+)
+def test_invalid_public_url(value: str) -> None:
+    """Reject relative paths, non-HTTP URLs, queries, and fragments."""
+    with pytest.raises(ValueError, match="PUBLIC_URL"):
+        public_url_path(value)
+
+
+def test_public_url_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """PUBLIC_URL defaults to root and otherwise returns its configured value."""
+    assert env.public_url == "/"
+    monkeypatch.setenv("TEST_PUBLIC_URL", "https://example.com/mount/")
+    assert env.public_url == "https://example.com/mount/"
