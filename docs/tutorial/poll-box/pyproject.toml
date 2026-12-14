@@ -25,7 +25,7 @@ artifacts = ["backend/poll_box/frontend-build"]
 packages = ["backend/poll_box"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["backend/poll_box", "scripts/fastapi-vue"]
+only-include = ["backend/poll_box", "README.md"]
 
 [tool.hatch.build.targets.sdist.hooks.custom]
 path = "scripts/fastapi-vue/buildhook.py"

@@ -152,7 +152,7 @@ PYPROJECT_ADDITIONS = {
                         "packages": ["MODULE_NAME"],
                     },
                     "sdist": {
-                        "only-include": ["MODULE_NAME", "scripts/fastapi-vue"],
+                        "only-include": ["MODULE_NAME", "README.md"],
                         "hooks": {"custom": {"path": "scripts/fastapi-vue/buildhook.py"}},
                     },
                 },
@@ -1371,8 +1371,8 @@ def merge_pyproject(
             p.replace("MODULE_NAME", module_rel) for p in target_additions["wheel"]["packages"]
         ]
 
-    # Sdist: only-include (keeps the package directory prefix so wheels built
-    # from the sdist find the same layout) plus the frontend build hook
+    # Sdist: keep the package directory prefix so wheels built from the sdist
+    # find the same layout. The frontend build hook remains source-only.
     if "sdist" not in targets:
         targets["sdist"] = tomlkit.table()
     sdist = targets["sdist"]

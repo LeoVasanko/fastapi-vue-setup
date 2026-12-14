@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import tarfile
 import zipfile
 from typing import TYPE_CHECKING
 
@@ -55,7 +56,7 @@ def test_generated_project_layout(generated_app: GeneratedApp) -> None:
 
 
 def test_production_build_is_portable(built_app: BuiltApp) -> None:
-    """Builds ignore PUBLIC_URL and the wheel contains relocatable frontend files."""
+    """Builds contain relocatable runtime files and exclude development sources."""
     first, second = built_app.build_hashes
     assert first
     assert first == second
@@ -73,6 +74,17 @@ def test_production_build_is_portable(built_app: BuiltApp) -> None:
     with zipfile.ZipFile(built_app.wheel) as wheel:
         packaged_index = wheel.read(f"{MODULE_NAME}/frontend-build/index.html")
     assert BUILD_TOKEN in packaged_index
+
+    sdist = next(built_app.wheel.parent.glob("*.tar.gz"))
+    with tarfile.open(sdist) as archive:
+        names = archive.getnames()
+    assert any(name.endswith(f"/backend/{MODULE_NAME}/app.py") for name in names)
+    assert any(name.endswith("/README.md") for name in names)
+    assert not any(
+        f"/{directory}/" in name
+        for name in names
+        for directory in ("docs", "frontend", "scripts", "tests")
+    )
 
 
 def exercise_application(

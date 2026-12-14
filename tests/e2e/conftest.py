@@ -89,6 +89,12 @@ def generated_app(
 @pytest.fixture(scope="session")
 def built_app(tmp_path_factory: pytest.TempPathFactory, generated_app: GeneratedApp) -> BuiltApp:
     """Build under different public URLs and install the resulting wheel."""
+    (generated_app.root / "README.md").write_text("# Generated test application\n")
+    for directory in ("docs", "tests"):
+        source_dir = generated_app.root / directory
+        source_dir.mkdir()
+        (source_dir / "excluded.txt").write_text("Not for distribution\n")
+
     build_hashes = []
     for public_url in ("/build-one/", "https://build.invalid/build-two/"):
         env = app_environment(public_url)

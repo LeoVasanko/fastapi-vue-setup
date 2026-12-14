@@ -24,6 +24,9 @@ build-backend = "hatchling.build"
 source = "vcs"
 raw-options.root = ".."
 
+[tool.hatch.build.targets.sdist]
+only-include = ["fastapi_vue", "README.md"]
+
 [dependency-groups]
 dev = [
     "msgspec>=0.21.1",
