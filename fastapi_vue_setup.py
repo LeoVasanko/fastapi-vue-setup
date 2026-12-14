@@ -1092,7 +1092,7 @@ def patch_frontend_health_check(frontend_dir: Path, *, dry: bool = False) -> boo
     original_content = target_file.read_text("UTF-8")
 
     # Check if already patched
-    if "/api/health" in original_content:
+    if "api/health" in original_content:
         print(f"✔️  {target_file} (already patched)")
         return False
 

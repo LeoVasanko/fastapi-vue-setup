@@ -31,7 +31,12 @@ only-include = ["fastapi_vue_setup.py", "template", "README.md", "pyproject.toml
 include = ["fastapi_vue_setup.py", "template/**/*", "_version.py"]
 
 [dependency-groups]
-dev = ["ruff", "fastapi-vue"]
+dev = ["ruff", "fastapi-vue", "msgspec", "playwright", "pytest", "uvicorn"]
+e2e = ["playwright", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["fastapi-vue/tests", "tests"]
+markers = ["e2e: creates and exercises a complete generated application"]
 
 [tool.uv.sources]
 fastapi-vue = { path = "fastapi-vue", editable = true }
