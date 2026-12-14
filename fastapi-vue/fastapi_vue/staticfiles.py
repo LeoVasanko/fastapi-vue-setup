@@ -19,11 +19,23 @@ from starlette.exceptions import HTTPException
 from starlette.routing import Route
 from zstandard import ZstdCompressor
 
-from .environ import env
+from .environ import env, public_url_path
 
 logger = logging.getLogger(__name__)
 
 __all__ = ["Frontend"]
+
+PUBLIC_RELOCATABLE_SUFFIXES = frozenset(
+    {
+        ".html",
+        ".js",
+        ".mjs",
+        ".css",
+        ".json",
+        ".svg",
+        ".webmanifest",
+    }
+)
 
 
 class Assets:
@@ -41,6 +53,14 @@ class Assets:
             case _:
                 msg = f"Invalid cached value: {cached!r}"
                 raise ValueError(msg)
+
+
+def _relocate_public_url(
+    data: bytes, suffix: str, placeholder: bytes | None, public_path: bytes
+) -> bytes:
+    if placeholder and suffix in PUBLIC_RELOCATABLE_SUFFIXES:
+        return data.replace(placeholder, public_path)
+    return data
 
 
 class Frontend:
@@ -115,6 +135,9 @@ class Frontend:
     def _load(self) -> dict[str, tuple[bytes, bytes | None, dict]]:
         """Load static files from disk with compression."""
         www: dict[str, tuple[bytes, bytes | None, dict]] = {}
+        prefix = env.prefix
+        placeholder = f"/__{prefix}_PUBLIC_URL__/".encode() if prefix else None
+        public_path = public_url_path(env.public_url).encode()
         if not self.base.exists():
             logger.error(
                 "Missing %s - no frontend (try uv build)",
@@ -133,7 +156,7 @@ class Frontend:
                     name = "/" + rel.as_posix()
                     mime = mimetypes.guess_type(name)[0] or "application/octet-stream"
                     name = name.removesuffix(self.index)
-                    data = p.read_bytes()
+                    data = _relocate_public_url(p.read_bytes(), p.suffix, placeholder, public_path)
                     etag = urlsafe_b64encode(blake3(data).digest(9)).decode()
                     if mime.startswith("text/"):
                         mime += "; charset=UTF-8"

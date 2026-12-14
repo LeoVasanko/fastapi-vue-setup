@@ -5,6 +5,7 @@
  * Configures Vite for FastAPI backend integration:
  * - Proxies /api/* requests to the FastAPI backend
  * - Builds to the Python module's frontend-build directory
+ * - Embeds an app-specific base path that Frontend replaces at runtime
  * - Disables Vite's screen clearing on startup
  *
  * Options:
@@ -25,34 +26,39 @@ function getPublicPath(publicUrl) {
 
 export default function fastapiVue({ paths = ['/api'] } = {}) {
   const backendUrl = process.env.ENVPREFIX_BACKEND_URL || 'http://localhost:TEMPLATE_DEV_PORT'
-  const publicUrl = process.env.ENVPREFIX_PUBLIC_URL || '/'
-  const publicPath = getPublicPath(publicUrl)
-  const prefix = publicPath.replace(/\/+$/, '')
-
-  // Build proxy configuration for each path
-  const proxy = {}
-  for (const path of paths) {
-    const proxyPath = `${prefix}${path}`
-    proxy[proxyPath] = {
-      target: backendUrl,
-      changeOrigin: false,
-      ws: true,
-    }
-    if (prefix) {
-      proxy[proxyPath].rewrite = requestPath => requestPath.slice(prefix.length) || '/'
-    }
-  }
 
   return {
     name: 'vite-plugin-fastapi-MODULE_NAME',
-    config: () => ({
-      base: publicPath,
-      clearScreen: false,
-      server: { proxy },
-      build: {
-        outDir: '../MODULE_DIR/frontend-build',
-        emptyOutDir: true,
-      },
-    }),
+    config: (_, { command }) => {
+      const building = command === 'build'
+      const publicPath = building
+        ? '/__ENVPREFIX_PUBLIC_URL__/'
+        : getPublicPath(process.env.ENVPREFIX_PUBLIC_URL || '/')
+      const prefix = building ? '' : publicPath.replace(/\/+$/, '')
+
+      // Build proxy configuration for each path
+      const proxy = {}
+      for (const path of paths) {
+        const proxyPath = `${prefix}${path}`
+        proxy[proxyPath] = {
+          target: backendUrl,
+          changeOrigin: false,
+          ws: true,
+        }
+        if (prefix) {
+          proxy[proxyPath].rewrite = requestPath => requestPath.slice(prefix.length) || '/'
+        }
+      }
+
+      return {
+        base: publicPath,
+        clearScreen: false,
+        server: { proxy },
+        build: {
+          outDir: '../MODULE_DIR/frontend-build',
+          emptyOutDir: true,
+        },
+      }
+    },
   }
 }

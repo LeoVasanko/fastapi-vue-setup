@@ -40,6 +40,7 @@ If SPA mode is disabled, we only route the paths that actually exist, leaving an
 
 - Designed to serve at `/`, living together with your other routes
 - SPA routing: serves `index.html` for paths not otherwise handled
+- Runtime relocation of app-specific Vite asset paths using `<PREFIX>_PUBLIC_URL`
 - RAM caching with zstd compression
 - Browser caching with ETag, Last-Modified and immutable assets
 
@@ -105,7 +106,9 @@ env.backend_url  # backend URL (dev)
 env.public_url   # public deployment URL or path (default "/")
 ```
 
-The three prefixed variables are set by devserver script and can be read anywhere in your application. Unset values return `None`.
+The development server sets `<PREFIX>_DEV`, `<PREFIX>_VITE_URL`, and `<PREFIX>_BACKEND_URL`. Unset Vite and backend URLs return `None`.
+
+The Vite plugin builds with an app-specific base such as `/__MY_APP_PUBLIC_URL__/`, independently of the build environment. `Frontend.load()` automatically replaces that token in HTML, JavaScript, CSS, JSON, SVG, and web manifest files with the path from `env.public_url`, defaulting to `/`. The same build can therefore run under different mount paths without rebuilding.
 
 ### Teleportation
 
