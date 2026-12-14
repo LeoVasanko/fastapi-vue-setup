@@ -31,11 +31,7 @@ async def health_check(source: str = "unknown"):
 
 FastAPI automatically passes the query parameter `source` to our function and converts the returned dictionary into a JSON response.
 
-#### Visit [http://localhost:3200/api/health?source=Hello](http://localhost:3200/api/health?source=Hello) in your browser:
-
-```json
-{"status":"ok","reversed":"olleH"}
-```
+Visit <http://localhost:3200/api/health?source=Hello> to see the server respond with `{"status":"ok","reversed":"olleH"}`.
 
 Meanwhile, the devserver terminal displays our printed message. Since the script also checks this endpoint to find when the backend is running, you'll see one from `devserver.py` whenever you restart the server.
 
@@ -43,7 +39,7 @@ Meanwhile, the devserver terminal displays our printed message. Since the script
 >
 > Use `fastapi-vue-setup --health= .` if you ever wish to disable the check on devserver startup, in case you'd like to remove this endpoint completely.
 
-FastAPI also generates interactive API documentation from our endpoint definitions. Visit [http://localhost:3200/docs](http://localhost:3200/docs) to explore and experiment with our API.
+FastAPI also generates interactive API documentation from our endpoint definitions. Visit <http://localhost:3200/docs> to explore and experiment with our API.
 
 ## 2. Sharing data between users
 

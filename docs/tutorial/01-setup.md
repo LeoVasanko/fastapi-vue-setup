@@ -191,15 +191,11 @@ We can already see the frontend running, but how do we know it is actually commu
 
 During development, the backend runs on a separate port (3200) and returns a small JSON object.
 
-#### Open `http://localhost:3200/api/health` in another browser tab
+Open <http://localhost:3200/api/health> in another browser tab where it should show only the backend server response `{"status":"ok"}`.
 
-```json
-{"status":"ok"}
-```
+Now try <http://localhost:3100/api/health>. We get the same response, even though port 3100 belongs to our frontend development server.
 
-Now try `http://localhost:3100/api/health`. We get the same response, even though port 3100 belongs to our frontend development server.
-
-This is because the setup tool has configured Vite to forward requests under `/api/` to our backend. The frontend can simply use an address such as `/api/health` without having to know where the backend is running. These paths can be modified in `frontend/vite.config.ts`.
+This is because the setup tool has configured Vite to forward requests under `/api/` to our backend. The application can simply use an address such as `/api/health` without having to know where the backend is running. These paths can be modified in `frontend/vite.config.ts`.
 
 The generated Vue component uses this mechanism to check that the backend is reachable, as you can also see in the access log printed in the terminal.
 
