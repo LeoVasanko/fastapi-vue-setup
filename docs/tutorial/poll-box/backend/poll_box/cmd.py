@@ -1,6 +1,6 @@
 """WebSocket commands for modifying application data."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from hashlib import sha256
 from uuid import UUID
 
@@ -16,6 +16,6 @@ class Vote(msgspec.Struct, tag="vote"):
 
     # Kanta §9: anonymous, rotating keys still allow voters to change recent votes.
     def apply(self, voter: str) -> None:
-        minute = datetime.now().strftime("%Y-%m-%dT%H:%M")
+        minute = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M")
         key = sha256(f"{master.secret}:{voter}:{minute}".encode()).digest()[:3]
         master.polls[self.poll_id].votes[key] = self.option

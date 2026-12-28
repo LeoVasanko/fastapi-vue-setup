@@ -453,7 +453,7 @@ We are no longer limited to strings as keys, even though our database uses JSON 
 
 ```python
 # New imports
-from datetime import datetime
+from datetime import UTC, datetime
 from hashlib import sha256
 
 # Updated apply function
@@ -461,7 +461,7 @@ class Vote(msgspec.Struct, tag="vote"):
     ...
     def apply(self, voter: str) -> None:
         # Vote key: hash of server secret, current minute and voter IP
-        minute = datetime.now().strftime("%Y-%m-%dT%H:%M")
+        minute = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M")
         key = sha256(f"{master.secret} {voter} {minute}".encode()).digest()[:3]
         # Store or update the vote
         master.polls[self.poll_id].votes[key] = self.option
