@@ -7,7 +7,7 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "fastapi-vue~=1.7.5",
-    "fastapi[standard]",
+    "fastapi",
     "kanta>=0.9.5",
     "msgspec>=0.22.0",
 ]

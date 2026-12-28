@@ -2075,11 +2075,11 @@ def cmd_setup(args: argparse.Namespace) -> int:
     mmp = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
     fastapi_vue_req = f"fastapi-vue~={mmp[1]}.{mmp[2]}.{mmp[3]}" if mmp else "fastapi-vue"
     if dry:
-        print(f"📦 Would add: fastapi[standard], {fastapi_vue_req}")
+        print(f"📦 Would add: fastapi, {fastapi_vue_req}")
         print("📦 Would run: uv sync")
     else:
         print("📦 Dependencies")
-        uv_add_packages(["fastapi[standard]", fastapi_vue_req], cwd=project_dir)
+        uv_add_packages(["fastapi", fastapi_vue_req], cwd=project_dir)
         # uv add runs with --frozen, so lock and sync the environment once
         # everything is in place; attached to the terminal so the user sees
         # the updates, and non-fatal - setup is complete either way
