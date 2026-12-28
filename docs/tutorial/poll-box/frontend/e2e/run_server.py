@@ -4,7 +4,7 @@ import os
 
 os.environ["FASTAPI_VUE"] = "POLL_BOX"
 
-from fastapi_vue import server  # noqa: E402
+from fastapi_vue import server
 
 server.run(
     os.environ.get("POLL_BOX_APP", "poll_box.app:app"),
