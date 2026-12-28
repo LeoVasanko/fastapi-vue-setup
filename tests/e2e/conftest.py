@@ -60,6 +60,7 @@ def generated_app(
     root = tmp_path_factory.mktemp("generated") / APP_NAME
     app = GeneratedApp(root, local_packages)
     env = app_environment(None)
+    env["PATH"] = os.pathsep.join([str(local_packages.setup_python.parent), env["PATH"]])
     run(
         [
             local_packages.setup_python,

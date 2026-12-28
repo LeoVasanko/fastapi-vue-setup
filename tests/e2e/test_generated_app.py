@@ -15,9 +15,11 @@ from e2e.harness import (
     MODULE_NAME,
     BuiltApp,
     GeneratedApp,
+    executable_in,
     fetch,
     json_body,
     python_in,
+    run,
     start_dev,
     start_prod,
 )
@@ -53,6 +55,10 @@ def test_generated_project_layout(generated_app: GeneratedApp) -> None:
     assert "createWebHistory(import.meta.env.BASE_URL)" in router
     assert component.count("api/health?source=frontend") == 1
     assert "/backend/my_app/frontend-build" in (generated_app.root / ".gitignore").read_text()
+
+    ruff = executable_in(generated_app.packages.setup_python.parent.parent, "ruff")
+    run([ruff, "check", "."], cwd=generated_app.root)
+    run([ruff, "format", "--check", "."], cwd=generated_app.root)
 
 
 def test_production_build_is_portable(built_app: BuiltApp) -> None:

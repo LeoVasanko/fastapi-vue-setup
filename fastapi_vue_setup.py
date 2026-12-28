@@ -55,6 +55,10 @@ def ruff_format_content(
 
     mode='isort' only sorts imports; mode='full' also formats.
     """
+    project_root = next(
+        (parent for parent in target_path.parents if (parent / "pyproject.toml").is_file()),
+        target_path.parent,
+    )
     temp_file = target_path.with_suffix(".new.py")
     try:
         temp_file.write_text(content, "UTF-8", newline="\n")
@@ -70,7 +74,7 @@ def ruff_format_content(
                     "--output-format=concise",
                     str(temp_file),
                 ],
-                cwd=target_path.parent,
+                cwd=project_root,
                 capture_output=True,
                 check=False,
             )
@@ -87,7 +91,7 @@ def ruff_format_content(
                 "--output-format=concise",
                 str(temp_file),
             ],
-            cwd=target_path.parent,
+            cwd=project_root,
             capture_output=True,
             check=False,
         )
@@ -96,7 +100,7 @@ def ruff_format_content(
         # Then format (ignore exit code)
         result = subprocess.run(  # noqa: S603
             ["ruff", "format", str(temp_file)],  # noqa: S607
-            cwd=target_path.parent,
+            cwd=project_root,
             capture_output=True,
             check=False,
         )
