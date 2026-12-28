@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TUTORIAL = ROOT / "docs/tutorial"
 PROJECT = TUTORIAL / "poll-box"
 
-VUE_STORE = """// Vue §§2–8.
+VUE_STORE = """// Vue §2-§8.
 import { defineStore } from 'pinia'
 
 export const useMasterStore = defineStore('master', {

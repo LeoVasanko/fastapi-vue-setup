@@ -1,4 +1,4 @@
-// Vue §§2–8 unless noted otherwise.
+// Vue §2-§8 unless noted otherwise.
 import { defineStore } from 'pinia'
 
 // FastAPI §5: all store instances share this connection.
