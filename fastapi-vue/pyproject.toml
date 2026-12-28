@@ -9,6 +9,7 @@ dependencies = [
     "zstandard>=0.23.0",
     "blake3>=1.0.8",
     "tracerite>=2.6.5",
+    "uvicorn>=0.52.0",
 ]
 
 [project.urls]
