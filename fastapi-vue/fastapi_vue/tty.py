@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-import io
 import os
 import re
 import sys
 import unicodedata
 from contextlib import suppress
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import io
 
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;:]*[A-Za-z]")
 

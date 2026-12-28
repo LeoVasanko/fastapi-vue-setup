@@ -9,7 +9,7 @@ output so the same formatting code path produces plain text.
 from __future__ import annotations
 
 import io
-import logging
+import logging.config
 from contextlib import suppress
 from copy import deepcopy
 from typing import TYPE_CHECKING, Literal
@@ -68,7 +68,7 @@ class Formatter(logging.Formatter):
     middleware here likewise propagates it to those subprocesses.
     """
 
-    def __init__(
+    def __init__(  # noqa: PLR0913  # dictConfig supplies configuration via the constructor
         self,
         fmt: str | None = None,
         datefmt: str | None = None,
@@ -315,7 +315,6 @@ def setup_logging(*, log_config: dict | None = None, dev: bool | None = None) ->
     if log_config is not None and not isinstance(log_config, dict):
         msg = f"setup_logging requires a dict log_config, got {type(log_config).__name__}"
         raise TypeError(msg)
-    import logging.config
 
     tracerite.load()
     config = patch_log_config(log_config or {}, access_log=False, install=False, dev=dev)
@@ -324,7 +323,85 @@ def setup_logging(*, log_config: dict | None = None, dev: bool | None = None) ->
     logging.config.dictConfig(config)
 
 
-def patch_log_config(log_config, *, access_log: bool = True, install: bool = True, dev: bool | None = None):  # noqa: ANN001, ANN201
+def _add_tracerite_handler(config: dict) -> None:
+    """Add an unreferenced handler that loads tracerite in each server process."""
+    with suppress(Exception):
+        config["formatters"]["fastapi_vue"] = {"()": "fastapi_vue.logging.Formatter"}
+        config["handlers"]["fastapi_vue"] = {
+            "class": "logging.NullHandler",
+            "formatter": "fastapi_vue",
+        }
+
+
+def _patch_default_filters(config: dict) -> None:
+    """Drop stock WebSocket chatter and routine uvicorn messages."""
+    with suppress(Exception):
+        filters = config.setdefault("filters", {})
+        filters["ws_chatter"] = {"()": "fastapi_vue.logging.WebSocketChatterFilter"}
+        filters["uvicorn_quiet"] = {"()": "fastapi_vue.logging.UvicornQuietFilter"}
+        handler_filters = config["handlers"]["default"].setdefault("filters", [])
+        for name in ("ws_chatter", "uvicorn_quiet"):
+            if name not in handler_filters:
+                handler_filters.append(name)
+
+
+def _patch_default_formatter(config: dict, *, install: bool) -> None:
+    """Replace uvicorn's stock formatter unless the user customized it."""
+    with suppress(Exception):
+        default = config["formatters"]["default"]
+        if default == LOGGING_CONFIG["formatters"]["default"]:
+            config["formatters"]["default"] = {
+                "()": "fastapi_vue.logging.Formatter",
+                "fmt": "%(message)s",
+                "use_colors": None,
+                "install": install,
+            }
+
+
+def _patch_root_logger(config: dict, *, dev: bool | None) -> None:
+    """Route root logs through uvicorn's default handler when one exists."""
+    with suppress(Exception):
+        root = config.setdefault("root", {})
+        root.setdefault("level", "INFO" if (env.dev if dev is None else dev) else "WARNING")
+        if "default" in config.get("handlers", {}):
+            root_handlers = root.setdefault("handlers", [])
+            if "default" not in root_handlers:
+                root_handlers.append("default")
+
+
+def _patch_watchfiles_logger(config: dict) -> None:
+    """Hide change-count messages while retaining uvicorn's reload warning."""
+    with suppress(Exception):
+        config.setdefault("loggers", {}).setdefault("watchfiles.main", {}).setdefault(
+            "level", "WARNING"
+        )
+
+
+def _patch_access_logger(config: dict) -> None:
+    """Route access records through our formatter and dedicated logger."""
+    with suppress(Exception):
+        config["formatters"]["access"] = {
+            "()": "fastapi_vue.logging.Formatter",
+            "fmt": ACCESS_LOG_FMT,
+            "use_colors": None,
+            "access": True,
+        }
+    with suppress(Exception):
+        if "access" in config["handlers"]:
+            config.setdefault("loggers", {})[ACCESS_LOGGER] = {
+                "handlers": ["access"],
+                "level": "INFO",
+                "propagate": False,
+            }
+
+
+def patch_log_config(
+    log_config: dict | str | None,
+    *,
+    access_log: bool = True,
+    install: bool = True,
+    dev: bool | None = None,
+) -> dict | str | None:
     """Patch a uvicorn log_config dict for our logging, best-effort.
 
     A dict without a ``version`` key is treated as a partial config: it is
@@ -341,17 +418,16 @@ def patch_log_config(log_config, *, access_log: bool = True, install: bool = Tru
     uvicorn's stock ``default`` formatter (a user-supplied one wins), a root
     logger entry so ``logging.info()`` et al. print through the default
     handler when one exists, at INFO in dev and WARNING in production
-    (matching Python's default).  The
-    ``watchfiles.main`` logger is lifted to WARNING so its INFO "N changes
-    detected" line is dropped while the WARNING "Reloading..." line (logged
-    to ``uvicorn.error``) still shows; a user-supplied level wins.
-    With ``install=False`` (standalone use via ``setup_logging``) the
-    NullHandler backdoor and the server-side patches in Formatter are
-    skipped.  With ``access_log``, additionally rewires the ``access``
-    formatter to our Formatter and attaches its handler to our
-    ``fastapi_vue.access`` logger.  We must not
-    attach handlers to ``uvicorn.access``: uvicorn gates its own
-    protocol-level access logging on ``uvicorn.access.hasHandlers()``.
+    (matching Python's default).  The ``watchfiles.main`` logger is lifted
+    to WARNING so its INFO "N changes detected" line is dropped while the
+    WARNING "Reloading..." line (logged to ``uvicorn.error``) still shows;
+    a user-supplied level wins.  With ``install=False`` (standalone use via
+    ``setup_logging``) the NullHandler backdoor and the server-side patches
+    in Formatter are skipped.  With ``access_log``, additionally rewires the
+    ``access`` formatter to our Formatter and attaches its handler to our
+    ``fastapi_vue.access`` logger.  We must not attach handlers to
+    ``uvicorn.access``: uvicorn gates its own protocol-level access logging
+    on ``uvicorn.access.hasHandlers()``.
     """
     if not isinstance(log_config, dict):
         return log_config
@@ -360,67 +436,12 @@ def patch_log_config(log_config, *, access_log: bool = True, install: bool = Tru
         config = _merge_log_config(deepcopy(LOGGING_CONFIG), config)
 
     if install:
-        with suppress(Exception):
-            config["formatters"]["fastapi_vue"] = {"()": "fastapi_vue.logging.Formatter"}
-            config["handlers"]["fastapi_vue"] = {
-                "class": "logging.NullHandler",
-                "formatter": "fastapi_vue",
-            }
-
-    with suppress(Exception):
-        filters = config.setdefault("filters", {})
-        filters["ws_chatter"] = {"()": "fastapi_vue.logging.WebSocketChatterFilter"}
-        filters["uvicorn_quiet"] = {"()": "fastapi_vue.logging.UvicornQuietFilter"}
-        handler_filters = config["handlers"]["default"].setdefault("filters", [])
-        for name in ("ws_chatter", "uvicorn_quiet"):
-            if name not in handler_filters:
-                handler_filters.append(name)
-
-    # Emoji level prefixes for ordinary logs, replacing uvicorn's stock
-    # default formatter; a user-supplied default formatter is left alone.
-    with suppress(Exception):
-        default = config["formatters"]["default"]
-        if default == LOGGING_CONFIG["formatters"]["default"]:
-            config["formatters"]["default"] = {
-                "()": "fastapi_vue.logging.Formatter",
-                "fmt": "%(message)s",
-                "use_colors": None,
-                "install": install,
-            }
-
-    # uvicorn's default config leaves the root logger handlerless, eating
-    # logging.info() et al.; route root through uvicorn's default handler.
-    # Level is WARNING in production so third-party loggers stay quiet, as
-    # with Python's default; dev keeps INFO.  Subloggers can override.
-    with suppress(Exception):
-        root = config.setdefault("root", {})
-        root.setdefault("level", "INFO" if (env.dev if dev is None else dev) else "WARNING")
-        if "default" in config.get("handlers", {}):
-            root_handlers = root.setdefault("handlers", [])
-            if "default" not in root_handlers:
-                root_handlers.append("default")
-
-    # watchfiles logs "N changes detected" to its own logger at INFO; only the
-    # WARNING "Reloading..." line (uvicorn.error) should show.
-    with suppress(Exception):
-        config.setdefault("loggers", {}).setdefault("watchfiles.main", {}).setdefault(
-            "level", "WARNING"
-        )
-
+        _add_tracerite_handler(config)
+    _patch_default_filters(config)
+    _patch_default_formatter(config, install=install)
+    _patch_root_logger(config, dev=dev)
+    _patch_watchfiles_logger(config)
     if access_log:
-        with suppress(Exception):
-            config["formatters"]["access"] = {
-                "()": "fastapi_vue.logging.Formatter",
-                "fmt": ACCESS_LOG_FMT,
-                "use_colors": None,
-                "access": True,
-            }
-        with suppress(Exception):
-            if "access" in config["handlers"]:
-                config.setdefault("loggers", {})[ACCESS_LOGGER] = {
-                    "handlers": ["access"],
-                    "level": "INFO",
-                    "propagate": False,
-                }
+        _patch_access_logger(config)
 
     return config
