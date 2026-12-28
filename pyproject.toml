@@ -15,6 +15,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://vasanko.com/coders/fastapi-vue"
+Documentation = "https://vasanko.com/coders/fullstack"
 Repository = "https://git.zi.fi/LeoVasanko/fastapi-vue-setup"
 Issues = "https://github.com/LeoVasanko/fastapi-vue-setup"
 
