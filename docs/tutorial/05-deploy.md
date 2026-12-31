@@ -43,24 +43,28 @@ Any serious full stack application needs to run on some dedicated server or VPS,
 
 ### Install UV on server
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on the server like you did on the local machine, as your ordinary user, or from package manager if your distro has it.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on the server like you did on the local machine, as your ordinary user, or from package manager if your distro has it. Then install uvo:
 
-#### Create a user-writable and world-readable directory for app installs
+::: aside
+### **uv** and **uvo**
 
+`uvo` works like `uv` but installs everything in `/opt/uv`, including Python. You manage the installation as your ordinary user, while other users can run the installed tools, making them suitable for systemd services.
+
+Use `uvo upgrade` to update installed tools or `uvo shell` to enter the environment.
+:::
+
+#### Install uvo
 ```sh
-sudo install -d -m 0755 -o "$USER" /opt/uv
+uv tool install uvo
 ```
 
-#### Install the wheel file as a standalone tool
+#### Install the wheel file
 
 ```sh
-UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/opt/uv/bin UV_PYTHON_INSTALL_DIR=/opt/uv/python \
-uv tool install --managed-python ./poll_box-0.1.0-py3-none-any.whl
+uvo tool install ./poll_box-0.1.0-py3-none-any.whl
 ```
 
-This does not depend on your system Python and doesn't require uv to run, but everything is neatly in the `/opt/uv` folder. Use `uv upgrade` as needed with those same env options.
-
-> If you instead prefer `pip install` as root or any other means of installation, feel free to customise. Nothing from here on requires uv.
+If you instead prefer `pip install` as root or any other means of installation, feel free to customise. Nothing from here on requires uv.
 
 ### Setup a systemd service
 
@@ -97,7 +101,7 @@ journalctl -focat -u poll-box
 
 The application listens locally on port 3100.
 
-To upgrade, build and transfer a new wheel, install it with the same uv environment variables and run `sudo systemctl restart poll-box`. The state directory and database remain in place.
+To upgrade, build and transfer a new wheel, install it with `uvo tool install` and run `sudo systemctl restart poll-box`. The state directory and database remain in place.
 
 ![Caddy proxies public HTTPS requests to FastAPI over HTTP](images/diagrams/11-deployment-https.svg)
 
