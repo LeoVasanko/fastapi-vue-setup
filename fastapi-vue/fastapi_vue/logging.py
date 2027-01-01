@@ -19,6 +19,7 @@ from starlette.middleware.errors import ServerErrorMiddleware
 from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
 from uvicorn.config import LOGGING_CONFIG, Config
 from uvicorn.lifespan.on import LifespanOn
+from uvicorn.main import STARTUP_FAILURE
 
 if TYPE_CHECKING:
     from typing import Any
@@ -36,6 +37,8 @@ RESET = "\033[0m"
 ACCESS_LOG_FMT = "%(client)s %(status)s %(method)s %(host)s%(path)s %(extra)s%(timing)s"
 
 ACCESS_LOGGER = "fastapi_vue.access"
+
+logger = logging.getLogger(__name__)
 
 
 _LEVEL_EMOJI = {
@@ -81,9 +84,14 @@ class Formatter(logging.Formatter):
         """Load tracerite, optionally install server patches and access log."""
         tracerite.load()
         tracerite.load_suppressions(
-            extra={"starlette.routing": "until", "fastapi.routing": "until"}
+            extra={
+                "starlette.routing": "until",
+                "fastapi.routing": "until",
+                "uvicorn.importer": "until",
+            }
         )
         if install:
+            patch_config_load_errors()
             patch_lifespan_logging()
             patch_server_error_middleware()
         if access:
@@ -140,6 +148,28 @@ class UvicornQuietFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         """Drop uvicorn records below WARNING."""
         return not (record.name.startswith("uvicorn") and record.levelno < logging.WARNING)
+
+
+_config_load_errors_patched = False
+
+
+def patch_config_load_errors() -> None:
+    """Render application import errors before multiprocessing can print them raw."""
+    global _config_load_errors_patched  # noqa: PLW0603  # once per server process
+    if _config_load_errors_patched:
+        return
+    _config_load_errors_patched = True
+
+    original_load = Config.load
+
+    def load(self):  # noqa: ANN001, ANN202
+        try:
+            original_load(self)
+        except Exception:
+            logger.exception("Unable to load %s", self.app)
+            raise SystemExit(STARTUP_FAILURE) from None
+
+    Config.load = load  # type: ignore[method-assign]
 
 
 _installed = False

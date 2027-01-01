@@ -1,8 +1,14 @@
-"""Tests for fastapi_vue.logging.patch_log_config overlay behavior."""
+"""Tests for logging configuration and Uvicorn startup error handling."""
 
 import logging.config
+from types import SimpleNamespace
+from unittest.mock import Mock
 
+import fastapi_vue.logging as vue_logging
+import pytest
 from fastapi_vue.logging import patch_log_config
+from uvicorn.config import Config
+from uvicorn.main import STARTUP_FAILURE
 
 
 def test_empty_dict_overlays_uvicorn_defaults() -> None:
@@ -58,3 +64,43 @@ def test_full_config_used_as_is() -> None:
 def test_non_dict_passes_through() -> None:
     """Non-dict configs (e.g. an ini file path) are returned untouched."""
     assert patch_log_config("logging.ini") == "logging.ini"
+
+
+def test_formatter_suppresses_uvicorn_importer_frames(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Application import tracebacks start after Uvicorn's importer frame."""
+    load_suppressions = Mock()
+    monkeypatch.setattr(vue_logging.tracerite, "load", Mock())
+    monkeypatch.setattr(vue_logging.tracerite, "load_suppressions", load_suppressions)
+
+    vue_logging.Formatter(install=False)
+
+    load_suppressions.assert_called_once()
+    assert load_suppressions.call_args.kwargs["extra"]["uvicorn.importer"] == "until"
+
+
+def test_config_load_errors_log_application_context(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Import errors log their context and exit without multiprocessing's raw traceback."""
+    original_load = Config.load
+    original_patched = vue_logging._config_load_errors_patched  # noqa: SLF001
+    logger = Mock()
+    message = "controlled startup failure"
+
+    def fail_load(_self: object) -> None:
+        raise SyntaxError(message)
+
+    monkeypatch.setattr(Config, "load", fail_load)
+    monkeypatch.setattr(vue_logging, "logger", logger)
+    try:
+        vue_logging._config_load_errors_patched = False  # noqa: SLF001
+        vue_logging.patch_config_load_errors()
+
+        with pytest.raises(SystemExit) as caught:
+            Config.load(SimpleNamespace(app="mediahive.server:app"))
+
+        assert caught.value.code == STARTUP_FAILURE
+        logger.exception.assert_called_once_with("Unable to load %s", "mediahive.server:app")
+    finally:
+        Config.load = original_load
+        vue_logging._config_load_errors_patched = original_patched  # noqa: SLF001
